@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Xpressouq</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ...existing header styles from head.html... */
+    .main-nav-bar .nav-link,
+    .main-nav-bar .dropdown-toggle {
+      color: #111 !important;
+      font-weight: 400 !important;
+      font-family: Arial, Helvetica, sans-serif !important;
+    }
+    .main-nav-bar .nav-link.active {
+      color: #111 !important;
+      font-weight: 400 !important;
+    }
+    /* ...other header/footer styles as needed... */
+    /* Hero and pale content band to match terms.html */
+    .hero-returns {
+      background: #f8a84e; /* accent color from terms.html */
+      color: #fff;
+    }
+    .hero-returns .hero-inner {
+      padding: 60px 0;
+    }
+    .hero-returns h1 {
+      margin: 0;
+      font-size: 2.25rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .content-band {
+      background: #f6f7f8; /* very pale band */
+      padding: 40px 0;
+    }
+    .content-panel {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 6px;
+      color: #555;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+  </style>
+</head>
+<body>
+<!-- Top bar -->
+<!--<div class="bg-light py-1 small">
+  <div class="d-flex align-items-center w-100" style="width: 100vw;">
+    <div class="ms-3">
+      <a href="#" class="me-2">Login</a> | <a href="#" class="ms-2">signin</a>
+    </div>
+    <div class="ms-auto pe-4">
+      <span style="color: black;">Need help? Call Us: </span><span style="color: #ff8c00;">+1800 900000</span>
+    </div>
+  </div>
+</div>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="d-flex align-items-center w-100" style="width: 100vw;">
+    <div class="container d-flex align-items-center p-0 m-0" style="max-width: 1100px;">
+      <a class="navbar-brand ms-3 me-4 d-flex align-items-center" href="head.html" style="text-decoration: none;">
+        <img src="C:\Users\mohith\Desktop\logo.jpg" alt="Xpressouq Logo" style="height:68px; width:auto; display:block; margin-left:24px;">
+      </a>
+      <div class="d-flex ms-4" style="width: 500px;">
+        <div class="input-group searchbar-bg">
+          <div class="dropdown" style="min-width: 150px; max-width: 180px;">
+            <button class="btn dropdown-toggle categories-dropdown w-100 text-start ps-4 pe-6 d-flex justify-content-between align-items-center" type="button" id="allCategoriesDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="background: #fff; border: none; font-weight: 400; color: #111; box-shadow: none;">
+              <span>All Categories</span>
+            </button>
+            <ul class="dropdown-menu w-100" aria-labelledby="allCategoriesDropdown">
+            </ul>
+          </div>
+          <span class="search-divider"></span>
+          <input class="form-control" type="search" placeholder="Search products">
+          <button class="btn" type="submit">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" stroke="#757575" stroke-width="2" fill="none"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="#757575" stroke-width="2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="ms-auto d-flex align-items-center justify-content-end pe-3" style="height: 100%; min-width: 220px;">
+      <ul class="navbar-nav d-flex flex-row align-items-center">
+        <!-- Language Dropdown -->
+        <li class="nav-item dropdown me-3">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="min-width: 100px;">
+            <span class="me-1">Language</span>
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="languageDropdown">
+            <li><a class="dropdown-item" href="#">English</a></li>
+            <li><a class="dropdown-item" href="#">Arabic</a></li>
+          </ul>
+        </li>
+        <!-- Country Dropdown -->
+        <li class="nav-item dropdown me-3">
+          <a class="nav-link dropdown-toggle d-flex align-items-center country-dropdown-header" href="#" id="countryDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="min-width: 110px;">
+            <img src="https://flagcdn.com/24x18/ae.png" alt="UAE" style="width:24px;height:18px;object-fit:cover;" class="me-1"> <span class="me-1">UAE</span>
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="countryDropdown">
+            <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/ae.png" alt="UAE" style="width:24px;height:18px;object-fit:cover;" class="me-2">UAE</a></li>
+            <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/sa.png" alt="Saudi" style="width:24px;height:18px;object-fit:cover;" class="me-2">Saudi</a></li>
+            <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/kw.png" alt="Kuwait" style="width:24px;height:18px;object-fit:cover;" class="me-2">Kuwait</a></li>
+            <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/qa.png" alt="Qatar" style="width:24px;height:18px;object-fit:cover;" class="me-2">Qatar</a></li>
+            <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/om.png" alt="Oman" style="width:24px;height:18px;object-fit:cover;" class="me-2">Oman</a></li>
+            <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/bh.png" alt="Bahrain" style="width:24px;height:18px;object-fit:cover;" class="me-2">Bahrain</a></li>
+          </ul>
+        </li>
+        <!-- Cart -->
+        <li class="nav-item me-3">
+          <a class="nav-link d-flex align-items-center" href="#">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" class="me-1">
+              <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+            </svg>
+            <span class="badge bg-warning rounded-pill" style="font-size: 10px; position: absolute; top: 8px; margin-left: 12px;"></span>
+            Cart
+          </a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link d-flex align-items-center" href="#" id="accountDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="padding-right: 0.5rem;">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" class="me-1">
+              <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/>
+            </svg>
+            Account
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="accountDropdown" style="left: -30px; min-width: 150px;">
+            <li><a class="dropdown-item" href="#">My Account</a></li>
+            <li><a class="dropdown-item" href="#">My Wish list</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- Main Navigation Bar (moved below navbar) -->
+<nav class="main-nav-bar border-top border-bottom py-1 bg-white">
+  <div class="d-flex align-items-center w-100" style="width: 100vw;">
+  <div class="container p-0 m-0" style="max-width: 1100px;">
+  <ul class="nav mb-0 flex-nowrap flex-grow-1 justify-content-start">
+    <li class="nav-item"><a class="nav-link nav-home active ps-1 pe-2" href="Home.html">Home</a></li>
+    <li class="nav-item dropdown text-center">
+      <a class="nav-link dropdown-toggle" href="#" id="productsDropdownAudio" role="button" data-bs-toggle="dropdown" aria-expanded="false">Audio and Sounds</a>
+      <ul class="dropdown-menu" aria-labelledby="productsDropdownAudio">
+        <li><a class="dropdown-item" href="products.html?category=Earphones">Earphones</a></li>
+        <li><a class="dropdown-item" href="products.html?category=Headphones">Headphones</a></li>
+        <li><a class="dropdown-item" href="products.html?category=Speakers">Speakers</a></li>
+      </ul>
+    </li>
+  <li class="nav-item dropdown text-center">
+      <a class="nav-link dropdown-toggle" href="#" id="productsDropdownElectronic" role="button" data-bs-toggle="dropdown" aria-expanded="false">Electronic</a>
+         <ul class="dropdown-menu" aria-labelledby="productsDropdownElectronic">
+        <li><a class="dropdown-item" href="products.html?category=car-accessories">car accessories</a></li>
+        <li><a class="dropdown-item" href="products.html?category=computer-accessories">computer accessories</a></li>
+        <li><a class="dropdown-item" href="products.html?category=mobile-accessories">mobile accessories</a></li>
+      </ul>
+      </li>
+  <li class="nav-item dropdown text-center">
+    <a class="nav-link dropdown-toggle" href="#" id="productsDropdownHome" role="button" data-bs-toggle="dropdown" aria-expanded="false">Home and Living</a>
+      <ul class="dropdown-menu" aria-labelledby="productsDropdownHome">
+        <li><a class="dropdown-item" href="products.html?category=Blankets">Blankets</a></li>
+        <li><a class="dropdown-item" href="products.html?category=Household">Household</a></li>
+      </ul>
+      </li>
+  <li class="nav-item"><a class="nav-link" href="products.html?category=Electronic-and-Tools">Electronics and Tools</a></li>
+  <li class="nav-item dropdown text-center">
+      <a class="nav-link dropdown-toggle" href="#" id="productsDropdownBeauty" role="button" data-bs-toggle="dropdown" aria-expanded="false">Beauty and Health</a>
+      <ul class="dropdown-menu" aria-labelledby="productsDropdownBeauty">
+        <li><a class="dropdown-item" href="products.html?category=Mens-accessories">Mens accessories</a></li>
+        <li><a class="dropdown-item" href="products.html?category=Womens-accessories">Womens accessories</a></li>
+      </ul>
+  </li>
+  <li class="nav-item"><a class="nav-link" href="products.html?category=Watches-and-Sunglasses">Watches and Sunglasses</a></li>
+  <li class="nav-item"><a class="nav-link" href="products.html?category=Fresh-arrivals">Fresh arrivals</a></li>
+  <li class="nav-item"><a class="nav-link" href="products.html?category=Super-Deals">Super Deals</a></li>
+
+ 
+    </ul>
+  </div>
+  
+    </div>
+  </div>
+</nav>
+<!-- About Us Content -->
+<!-- About Us Content (hero + content band matching terms.html) -->
+<section class="hero-returns">
+  <div class="container hero-inner text-center">
+    <h1>About Us</h1>
+  </div>
+</section>
+
+<section class="content-band">
+  <div class="container">
+    <div class="content-panel mx-auto" style="max-width: 1100px;">
+      <p>Welcome to Xpressouq.com, your premier online shopping destination serving Qatar, Kuwait, and the UAE. Since our launch in 2016, we've been dedicated to providing a seamless e-commerce experience, built on trust and commitment to exceptional service.</p>
+      <p>At Xpressouq.com, we specialize in a diverse range of products, from essential mobile accessories to captivating novelty items. Our curated selection features 100% genuine and reliable brands, ensuring that every purchase meets the highest standards of quality.</p>
+      <h4 class="mt-5 mb-3">Why Choose Us?</h4>
+      <ul>
+        <li><strong>Wide Variety, Competitive Prices:</strong> Explore a comprehensive range of products tailored to suit every budget and preference.</li>
+        <li><strong>Xpress Delivery:</strong> Experience unparalleled convenience with our lightning-fast delivery service, ensuring your orders reach you within 2 hours.</li>
+        <li><strong>Exceptional Customer Support:</strong> Our dedicated team is committed to providing prompt and efficient assistance, ensuring a smooth and hassle-free shopping experience.</li>
+        <li><strong>Convenient Ordering:</strong> Whether through our user-friendly website, social media channels, or WhatsApp, shopping with us is always effortless and accessible.</li>
+      </ul>
+      <h5 class="mt-4">Elevating Your Shopping Experience:</h5>
+      <p>Indulge in a rewarding shopping journey with Xpressouq.com. Earn rewards for every interaction on our platform, from sharing and reviewing purchases to collecting badges and winning awards. We take pride in sourcing the latest trends locally and internationally, delivering them straight to your doorstep, whenever you desire.</p>
+
+      <h5 class="mt-5">Our Promise:</h5>
+      <p>As pioneers in online retail in the Middle East, we're committed to not only providing exceptional products but also raising awareness about the limitless possibilities of e-commerce in the region. Join us on our mission to redefine the online shopping experience, one satisfied customer at a time.</p>
+
+      <p class="mt-4">Thank you for choosing Xpressouq.com. We look forward to exceeding your expectations and delivering an unparalleled shopping experience that you'll cherish.</p>
+    </div>
+  </div>
+</section>
+<!-- Footer -->
+<footer class="bg-white border-top mt-5 pt-4 pb-2">
+  <div class="container">
+    <!-- Bottom -->
+    <div class="border-t border-gray-200 py-6 mx-3">
+      <div class="flex flex-col md:flex-row items-center justify-between  mx-auto gap-6">
+        <!-- Copyright -->
+        <div class="text-sm text-gray-600 text-center md:text-left ">
+          © 2025, <span class="text-orange-500 font-semibold"></span> | All rights reserved | 
+          The Website is made with 💚 by <span class="text-orange-500 font-semibold">D&D Cloud</span>
+        </div>
+        <!-- Payment -->
+        <div class="text-center">
+          <div class="text-sm text-gray-600 mb-2">Secured Payment Gateways</div>
+          <div class="flex justify-center items-center space-x-3">
+            <div class="flex flex-row items-center gap-2">
+              <img src="https://img.icons8.com/color/40/visa.png" class="card-logo" alt="Visa">
+              <img src="https://img.icons8.com/color/40/mastercard.png" class="card-logo" alt="MasterCard">
+              <img src="https://img.icons8.com/color/40/maestro.png" class="card-logo" alt="Maestro">
+              <img src="https://img.icons8.com/color/40/amex.png" class="card-logo" alt="Amex">
+              <img src="https://img.icons8.com/color/40/discover.png" class="card-logo" alt="Discover">
+            </div>
+          </div>
+        </div>
+      
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Enable Products dropdown on mouse enter (hover)
+document.addEventListener('DOMContentLoaded', function() {
+  var dropdown = document.getElementById('productsDropdown');
+  if (dropdown) {
+    var parent = dropdown.closest('.dropdown');
+    if (parent) {
+      parent.addEventListener('mouseenter', function() {
+        var menu = parent.querySelector('.dropdown-menu');
+        if (menu && !parent.classList.contains('show')) {
+          parent.classList.add('show');
+          menu.classList.add('show');
+          dropdown.setAttribute('aria-expanded', 'true');
+        }
+      });
+      parent.addEventListener('mouseleave', function() {
+        var menu = parent.querySelector('.dropdown-menu');
+        if (menu && parent.classList.contains('show')) {
+          parent.classList.remove('show');
+          menu.classList.remove('show');
+          dropdown.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  }
+});
+</script>
+  <script>
+  // Open/close main navigation dropdowns on hover for desktop
+  (function(){
+    function activateNavHover() {
+      var mq = window.matchMedia('(min-width: 992px)');
+      var items = document.querySelectorAll('.main-nav-bar .nav-item.dropdown');
+      items.forEach(function(item){
+        if (item.__hoverBound) return;
+        item.__hoverBound = true;
+        item.addEventListener('mouseenter', function(){
+          if (!mq.matches) return;
+          item.classList.add('show');
+          var menu = item.querySelector('.dropdown-menu');
+          if (menu) menu.classList.add('show');
+          var toggle = item.querySelector('.dropdown-toggle');
+          if (toggle) toggle.setAttribute('aria-expanded','true');
+        });
+        item.addEventListener('mouseleave', function(){
+          if (!mq.matches) return;
+          item.classList.remove('show');
+          var menu = item.querySelector('.dropdown-menu');
+          if (menu) menu.classList.remove('show');
+          var toggle = item.querySelector('.dropdown-toggle');
+          if (toggle) toggle.setAttribute('aria-expanded','false');
+        });
+      });
+    }
+    document.addEventListener('DOMContentLoaded', activateNavHover);
+    window.addEventListener('resize', function(){ /* handlers check width */ });
+  })();
+  </script>
+</body>
+</html>

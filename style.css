@@ -1,0 +1,628 @@
+.searchbar-bg .btn:hover,
+.searchbar-bg .btn:active,
+.searchbar-bg .btn:focus {
+  background: #e0e0e0 !important;
+  color: #222 !important;
+  box-shadow: none !important;
+}
+.categories-dropdown:focus + .dropdown-menu,
+.categories-dropdown:active + .dropdown-menu,
+.categories-dropdown:focus-visible + .dropdown-menu {
+  z-index: 1100 !important;
+}
+.searchbar-bg .dropdown-menu {
+  z-index: 1200 !important;
+  position: absolute !important;
+  top: 100% !important;
+  left: 0;
+  min-width: 100%;
+  margin-top: 2px;
+  max-height: 300px;
+  overflow-y: auto;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  background: #fff;
+}
+.dropdown-indicator {
+  top: 50%;
+  transform: translateY(-50%);
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+/* Set All Categories dropdown background to white */
+.categories-dropdown {
+  background-color: #fff !important;
+  width: auto !important;
+  min-width: 140px;
+  border-top-left-radius: 6px !important;
+  border-bottom-left-radius: 6px !important;
+  border-right: none !important;
+  color: #111 !important;
+  font-size: 0.89rem !important;
+  padding-top: 0.35rem !important;
+  padding-bottom: 0.35rem !important;
+  font-weight: 400 !important;
+}
+.searchbar-bg .input-group {
+  width: 100%;
+}
+.main-nav-bar .nav-link.nav-home {
+  margin-left: 0 !important;
+  padding-left: 0.7rem !important;
+  border-radius: 6px;
+}
+/* Main Navigation Bar Styles */
+.main-nav-bar {
+  font-family: inherit;
+  font-size: 0.98rem;
+  background: #fff;
+  z-index: 10;
+  /* reduce vertical spacing to make the nav bar shorter */
+  padding-top: 0.15rem;
+  padding-bottom: 0.15rem;
+}
+.main-nav-bar .nav-link {
+  color: #111;
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  font-weight: 500;
+  /* increase horizontal gap between nav items */
+  margin: 0 1.1rem;
+  /* smaller vertical padding to reduce the clickable height */
+  padding: 0.12rem 0.35rem;
+  transition: color 0.2s;
+  font-size: 1.02rem;
+  letter-spacing: 0.4px;
+  line-height: 1;
+}
+.main-nav-bar .nav-link.active,
+.main-nav-bar .nav-link.nav-home {
+  color: #ff6f00;
+  font-weight: 700;
+}
+.main-nav-bar .nav-link:hover {
+  color: #ff6f00;
+}
+.main-nav-bar .nav-link.active,
+.main-nav-bar .nav-link.nav-home {
+  color: #ff9900;
+}
+.main-nav-bar .nav-link:hover {
+  color: #ff9900;
+}
+.main-nav-bar .dropdown-menu {
+  font-size: 0.95rem;
+}
+.main-nav-bar .fa-headphones {
+  color: #34495e;
+}
+/* Newsletter background image */
+/* Newsletter light yellow background */
+.newsletter-yellow-bg {
+  background: #fffbe6 !important;
+  color: #333;
+  border-radius: 1rem;
+}
+/* Light grey background for main content below hero banner */
+.main-light-bg {
+  background: #f5f6fa;
+}
+/* White background for search bar and black text */
+.searchbar-bg {
+  background: #fff !important;
+  border-radius: 8px !important;
+  border: 1.5px solid #bdbdbd !important;
+  box-shadow: none !important;
+  padding: 0.2rem 0.7rem 0.2rem 0.7rem;
+  display: flex;
+  align-items: center;
+}
+.searchbar-bg .form-select.categories-dropdown {
+  background: #fff !important;
+  border: none !important;
+  font-weight: 700;
+  color: #22313f !important;
+  min-width: 150px;
+  max-width: 180px;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-left: 0;
+}
+.searchbar-bg .form-select.categories-dropdown:focus {
+  box-shadow: none !important;
+}
+.searchbar-bg .form-control {
+  border: none !important;
+  box-shadow: none !important;
+  color: #22313f !important;
+  font-weight: 400;
+  background: #fff !important;
+  margin-left: 0.7rem;
+}
+.searchbar-bg .form-control::placeholder {
+  color: #bdbdbd;
+  font-weight: 500;
+}
+.searchbar-bg .input-group-text, .searchbar-bg .btn {
+  background: #fff !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.searchbar-bg .search-divider {
+  width: 1px;
+  height: 2.2rem;
+  background: #111;
+  margin: 0 0.7rem;
+  display: inline-block;
+}
+.searchbar-bg .btn {
+  color: #757575;
+  font-size: 1.3rem;
+  padding: 0 0.7rem;
+}
+.searchbar-bg .form-select,
+.searchbar-bg .form-control,
+.searchbar-bg .btn,
+.searchbar-bg,
+.searchbar-bg input,
+.searchbar-bg select {
+  background: #fff !important;
+  color: #111 !important;
+  border-color: #ddd;
+}
+/* Reduce the size of the categories dropdown in the search bar */
+.categories-dropdown {
+  max-width: 160px;
+  height: 32px;
+  font-size: 0.85rem;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  padding-left: 8px;
+  padding-right: 8px;
+  border-radius: 4px;
+}
+body {
+  font-family: Arial, sans-serif;
+}
+
+.feature-box {
+  background: #e9ecef;
+  color: #495057;
+  border: 1px solid #dee2e6;
+  padding: 20px 15px;
+  border-radius: 12px;
+  font-weight: 400;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  margin: 0 5px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  text-align: center;
+}
+
+.card img {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Category carousel styling */
+.category-img {
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.category-img:hover {
+  transform: scale(1.05);
+}
+
+.category-item {
+  cursor: pointer;
+}
+
+.category-name {
+  font-weight: 500;
+  color: #495057;
+  margin-top: 10px;
+}
+
+#productCarousel .carousel-control-prev,
+#productCarousel .carousel-control-next {
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#productCarousel .carousel-control-prev {
+  left: -20px;
+}
+
+#productCarousel .carousel-control-next {
+  right: -20px;
+}
+
+/* Responsive tweaks: keep layout consistent but make nav and searchbar adapt for mobile and laptop */
+/* horizontal scrolling for small screens is applied in media queries below */
+
+/* Mobile: allow horizontal scrolling of the nav and reduce margins so items remain readable */
+@media (max-width: 767px) {
+  .main-nav-bar {
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+  .main-nav-bar .nav {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+  .main-nav-bar .nav::-webkit-scrollbar { display: none; }
+  .main-nav-bar .nav-link {
+    margin: 0 0.6rem;
+    padding: 0.28rem 0.45rem;
+    font-size: 0.98rem;
+  }
+  /* Make the brand smaller on phones so header stays compact */
+  .navbar-brand img { height: 48px !important; }
+  /* Searchbar should shrink on small screens */
+  .searchbar-bg { padding: 0.18rem 0.5rem; }
+  .searchbar-bg .form-control { font-size: 0.95rem; }
+
+  /* Top small bar adjustments for mobile: keep login/signin on one line and reduce text size */
+  .bg-light.py-1.small {
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+    font-size: 0.85rem;
+  }
+  .bg-light.py-1.small .d-flex { flex-wrap: nowrap; }
+  .bg-light.py-1.small .ms-3 { white-space: nowrap; }
+  .bg-light.py-1.small .ms-3 a { display: inline-block; font-size: 0.85rem; line-height: 1; }
+  /* tighten spacing around separator so Login | signin stays on one line */
+  .bg-light.py-1.small .ms-3 a + span, .bg-light.py-1.small .ms-3 a + text { margin-left: 0.25rem; margin-right: 0.25rem; }
+}
+
+/* Mobile header visibility and small-icon styles */
+@media (max-width: 767px) {
+  .mobile-top { display: flex !important; padding: 0.35rem 0.6rem; }
+  /* hide the desktop brand/search container to avoid duplication */
+  .navbar .container { display: none !important; }
+  .navbar .ms-auto { display: none !important; }
+  .mobile-top .mobile-brand img { height: 40px; }
+  .mobile-top .mobile-search-btn { border-radius: 6px; padding: 6px; }
+  /* Mobile top icons (language, country, account, cart) - simplified styling for a clean header
+     - remove colored background so icons match header text
+     - reduce spacing between icons and pin the group to the right
+  */
+  .mobile-top .mobile-icons {
+    margin-left: auto; /* push icons to right */
+    display: flex;
+    gap: 6px; /* reduce space between icons */
+    align-items: center;
+  }
+  .mobile-top .nav-icon {
+    color: #111; /* dark icon color */
+    background: transparent; /* remove orange background */
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin: 0; /* spacing handled by gap on container */
+    box-shadow: none;
+    border: none;
+    text-decoration: none;
+    padding: 0;
+  }
+  /* Slight variant for the search button to keep contrast */
+  .mobile-top .mobile-search-btn { background: transparent; color: #111; padding: 6px; }
+  /* Ensure flag images fit inside the same area and are aligned */
+  .mobile-top .nav-icon img { width: 20px; height: 14px; object-fit: cover; border-radius: 2px; }
+  /* Font icons inherit the dark color */
+  .mobile-top .nav-icon .fa,
+  .mobile-top .nav-icon i { color: #111; font-size: 16px; }
+
+  /* Nudge the centered mobile logo slightly to the right to balance visual spacing */
+  .mobile-top .mobile-brand { transform: translateX(8px); }
+}
+
+/* Ensure the mobile hamburger and offcanvas are available on small screens (mobile menu enabled) */
+@media (max-width: 767px) {
+  /* show the menu hamburger/button in the compact header */
+  .mobile-menu-btn { display: inline-flex !important; }
+
+  /* ensure the offcanvas is available and visible when toggled */
+  #mobileMenu { display: block !important; visibility: visible !important; }
+  #mobileMenu .offcanvas-body, #mobileMenuContent { display: block !important; }
+}
+
+/* Offcanvas menu tweaks for mobile menu list */
+@media (max-width: 767px) {
+  #mobileMenu .offcanvas-body { padding: 0; }
+  /* Left-align offcanvas menu items and remove extra left padding so items sit in the left corner */
+  #mobileMenuContent .nav { display: block; padding: 0.5rem 0.6rem; text-align: left; }
+  #mobileMenuContent .nav .nav-item { display: block; }
+  #mobileMenuContent .nav .nav-link { display: block; padding: 0.6rem 0; color: #222; font-weight:600; }
+  #mobileMenuContent .dropdown-menu { position: static !important; float: none; box-shadow: none; border: none; padding-left: 0.6rem; }
+}
+
+/* Tablet: moderate spacing */
+@media (min-width: 768px) and (max-width: 991px) {
+  .main-nav-bar {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+  .main-nav-bar .nav-link {
+    margin: 0 0.9rem;
+    padding: 0.14rem 0.4rem;
+    font-size: 1.0rem;
+  }
+  .navbar-brand img { height: 58px !important; }
+}
+
+/* Laptop/Desktop: keep the compact look we set earlier */
+@media (min-width: 992px) {
+  .main-nav-bar {
+    padding-top: 0.15rem;
+    padding-bottom: 0.15rem;
+  }
+  .main-nav-bar .nav-link {
+    margin: 0 1.1rem;
+    padding: 0.12rem 0.35rem;
+    font-size: 1.02rem;
+  }
+  .navbar-brand img { height: 68px !important; }
+}
+
+/* Desktop: keep all main nav items on a single horizontal line and distribute space evenly
+   without changing dropdown functionality. This keeps equal gaps between items while
+   preserving dropdown behaviors. */
+@media (min-width: 992px) {
+  .main-nav-bar .nav {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-evenly; /* even spacing between items */
+    flex-wrap: nowrap; /* keep everything on one line */
+    width: 100%;
+    overflow: visible; /* ensure dropdowns are not clipped */
+  }
+  /* Make links centered within their nav item for consistent visual balance */
+  .main-nav-bar .nav-item { text-align: center; }
+  .main-nav-bar .nav-link { display: inline-block; }
+
+  /* Center dropdown menus under their parent toggle to align visually when items are spaced evenly.
+     We only change visual placement on desktop where the horizontal bar is used. */
+  .main-nav-bar .nav-item.dropdown > .dropdown-menu {
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    min-width: 160px; /* reasonable minimum */
+  }
+}
+
+#productCarousel .carousel-control-prev-icon,
+#productCarousel .carousel-control-next-icon {
+  background-size: 16px;
+}
+
+/* Promotional Banners */
+.promo-banner {
+  border-radius: 24px;
+  min-height: 150px;
+  position: relative;
+  overflow: hidden;
+}
+
+.promo-banner-blue {
+  background: linear-gradient(135deg, #4cc4c4 0%, #5acccc 100%);
+}
+
+.promo-banner-orange {
+  background: linear-gradient(135deg, #c89651 0%, #edc786 100%);
+}
+
+.promo-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.promo-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 0 12px 12px;
+  z-index: 2;
+  text-align: left;
+  pointer-events: none;
+}
+
+.promo-content {
+  flex: 1;
+  z-index: 2;
+}
+
+.promo-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  background: none;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.promo-btn {
+  background: #ff8c00;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 16px;
+  padding: 4px 16px;
+  margin-top: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: background 0.2s;
+  align-self: flex-start;
+  pointer-events: auto;
+}
+.promo-btn:hover {
+  background: #e07c00;
+}
+
+/* Hide the duplicated horizontal main navigation under the navbar on mobile viewports.
+   Mobile uses the compact header + offcanvas menu; keep the main-nav-bar visible on tablet and desktop.
+*/
+@media (max-width: 767.98px) {
+  .main-nav-bar { display: none !important; }
+}
+
+/* Ensure the 'Need help? Call Us' block is compact and aligned to the right on small screens */
+@media (max-width: 767px) {
+  .bg-light.py-1.small .ms-auto {
+    white-space: nowrap;
+    padding-right: 0.5rem;
+    font-size: 0.76rem; /* reduced for better fit on narrow phones */
+    font-weight: 500;
+    text-align: right;
+    display: inline-block;
+  }
+  .bg-light.py-1.small .ms-auto span,
+  .bg-light.py-1.small .ms-auto a {
+    display: inline-block;
+    vertical-align: middle;
+  }
+  /* tiny devices: make it slightly smaller to avoid wrapping */
+  @media (max-width: 420px) {
+    .bg-light.py-1.small .ms-auto { font-size: 0.72rem; padding-right: 0.4rem; }
+  }
+}
+
+/* Position the top-bar left and right blocks flush to the screen edges on small viewports */
+@media (max-width: 767px) {
+  .bg-light.py-1.small .d-flex {
+    position: relative; /* create a positioning context */
+  }
+  .bg-light.py-1.small .ms-3 {
+    position: absolute;
+    left: 0.4rem; /* flush left with slight padding */
+    top: 50%;
+    transform: translateY(-50%);
+    margin-left: 0 !important;
+  }
+  .bg-light.py-1.small .ms-auto {
+    position: absolute;
+    right: 0.4rem; /* flush right with slight padding */
+    top: 50%;
+    transform: translateY(-50%);
+    padding-right: 0 !important;
+  }
+  /* ensure the center area doesn't overlap; allow the inner content to have left/right padding equal to these offsets */
+  .bg-light.py-1.small .d-flex::before {
+    content: '';
+    display: block;
+    width: 2.4rem;
+  }
+}
+
+.promo-btn:hover {
+  background-color: #ffca2c;
+  color: #212529;
+  transform: translateY(-2px);
+}
+
+.promo-image {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 120px;
+  height: 120px;
+}
+
+.promo-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Fresh Arrival & Super Deals Section */
+.product-item {
+  background: #e9ecef;
+  border-radius: 12px;
+  border: 1px solid #dee2e6;
+  transition: all 0.3s ease;
+}
+
+.product-item:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+.product-thumb {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.product-info {
+  min-width: 0;
+}
+
+.product-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #495057;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.product-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.current-price {
+  color: #ff8c00;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.old-price {
+  color: #6c757d;
+  font-size: 0.85rem;
+  text-decoration: line-through;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+
+.nav-item.dropdown:hover .dropdown-menu {
+  display: block;
+}
+.dropdown-menu {
+  margin-top: 0;
+  border-radius: 0.5rem;
+}

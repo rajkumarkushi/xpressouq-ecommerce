@@ -1,0 +1,402 @@
+/* ---------------- Responsive Fixes for Xpressouq ---------------- */
+
+/* General navbar and top bar fix */
+@media (max-width: 991px) {
+  /* Top bar stack neatly */
+  .bg-light.py-1.small .d-flex {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 5px 10px;
+  }
+  .bg-light.py-1.small .ms-auto {
+    margin-left: 0 !important;
+    padding-left: 10px;
+    margin-top: 4px;
+  }
+
+  /* Navbar main section */
+  nav.navbar {
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem;
+  }
+
+  /* Hide big desktop logo and show compact logo version */
+  .navbar-brand {
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  .navbar-brand img {
+    height: 44px !important;
+    width: auto !important;
+  }
+
+  /* Search bar width full */
+  .searchbar-bg {
+    width: 100% !important;
+    margin-top: 8px;
+  }
+
+  /* Dropdowns (language/country/cart/account) hide for mobile */
+  .navbar-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .navbar-nav .nav-item {
+    margin-bottom: 4px;
+  }
+
+  /* Align login/signup */
+  .bg-light a {
+    font-size: 13px;
+  }
+}
+
+/* Extra Small Phones */
+@media (max-width: 576px) {
+  /* Top bar text smaller */
+  .bg-light.py-1.small span,
+  .bg-light.py-1.small a {
+    font-size: 12px;
+  }
+
+  /* Center logo */
+  .navbar-brand {
+    margin: 0 auto;
+  }
+
+  /* Hide large search area */
+  .searchbar-bg {
+    display: none;
+  }
+
+  /* Mobile menu show */
+  .mobile-top {
+    display: flex !important;
+  }
+
+  /* Prevent overlapping icons */
+  .mobile-icons a {
+    font-size: 16px;
+    margin: 0 4px;
+  }
+
+  /* Fix overlapping with carousel */
+  .carousel {
+    margin-top: 10px;
+  }
+}
+
+/* Tablets */
+@media (min-width: 577px) and (max-width: 991px) {
+  .mobile-top {
+    display: flex !important;
+  }
+  .searchbar-bg {
+    display: none;
+  }
+  .navbar-nav {
+    display: none;
+  }
+}
+
+/* ---------------- Login & Signup Styles ---------------- */
+
+/* Default (desktop) */
+.bg-light.py-1.small a {
+  font-weight: 500;
+  text-decoration: none;
+  color: #111;
+  padding: 4px 10px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.bg-light.py-1.small a:hover {
+  background: #ff8c00;
+  color: #fff;
+}
+
+/* “Login” and “Signup” distinct look */
+.bg-light.py-1.small a:first-child {
+  background: #ff8c00;
+  color: #fff;
+  border-radius: 4px;
+}
+
+.bg-light.py-1.small a:first-child:hover {
+  background: #e67e00;
+}
+
+/* Signup link next to it */
+.bg-light.py-1.small a:last-child {
+  background: #111;
+  color: #fff;
+  border-radius: 4px;
+}
+
+.bg-light.py-1.small a:last-child:hover {
+  background: #333;
+}
+
+/* Mobile adjustments */
+@media (max-width: 576px) {
+  .bg-light.py-1.small a {
+    display: inline-block;
+    padding: 5px 10px;
+    font-size: 12px;
+    margin: 2px 4px;
+  }
+  .bg-light.py-1.small {
+    text-align: center;
+  }
+  .bg-light.py-1.small a:first-child,
+  .bg-light.py-1.small a:last-child {
+    display: inline-block;
+  }
+}
+
+/* ---------------- Top Bar Styling ---------------- */
+.top-bar {
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 6px 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+/* Login / Signup buttons */
+.auth-links a {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 20px;
+  margin-right: 6px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.auth-links .login-btn {
+  background: #ff8c00;
+  color: #fff;
+}
+
+.auth-links .login-btn:hover {
+  background: #e67e00;
+}
+
+.auth-links .signup-btn {
+  background: #111;
+  color: #fff;
+}
+
+.auth-links .signup-btn:hover {
+  background: #333;
+}
+
+/* Right side contact info */
+.contact-info {
+  font-size: 13px;
+  color: #111;
+  white-space: nowrap;
+}
+
+.contact-info .highlight {
+  color: #ff8c00;
+  font-weight: 600;
+}
+
+/* Add breathing room on mobile */
+@media (max-width: 576px) {
+  .top-bar {
+    flex-direction: column;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .auth-links {
+    margin-bottom: 4px;
+  }
+
+  .auth-links a {
+    font-size: 12px;
+    padding: 5px 10px;
+    margin: 2px;
+  }
+
+  .contact-info {
+    font-size: 12px;
+  }
+}
+
+
+
+/* Fix unwanted horizontal scrolling */
+html, body {
+  overflow-x: hidden !important;
+}
+
+/* Containers must never exceed viewport */
+.container, .container-fluid {
+  max-width: 100% !important;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Fix white gap caused by width: 100vw */
+[class*="w-100"] {
+  max-width: 100% !important;
+}
+
+/* Dropdowns stay above sticky headers */
+.dropdown-menu {
+  z-index: 1050 !important;
+}
+
+/* Ensure dropdown opens properly in sticky header */
+.navbar .dropdown-menu {
+  position: absolute !important;
+  top: 100% !important;
+}
+
+/* ----------------------------
+   NAVBAR RESPONSIVENESS FIX (CLEAN FINAL)
+---------------------------- */
+
+/* Hide desktop navbar on small screens, show compact bar */
+@media (max-width: 991px) {
+  /* Hide full navbar content */
+  .navbar > .container,
+  .navbar > .container-fluid {
+    display: none !important;
+  }
+
+  /* Show mobile top bar */
+  .mobile-top {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    padding: 8px 10px;
+    height: 60px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    z-index: 1050;
+  }
+
+  /* Compact logo */
+  .mobile-brand img {
+    height: 38px !important;
+    width: auto;
+  }
+
+  /* Language / country / account / cart icons */
+  .mobile-top .dropdown,
+  .mobile-top .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 8px;
+  }
+
+  .mobile-top .dropdown a,
+  .mobile-top .nav-icon i {
+    color: #111;
+    font-size: 1.2rem;
+  }
+
+  .mobile-top .dropdown img {
+    width: 22px;
+    height: 15px;
+  }
+
+  /* Hide searchbar on mobile */
+  .searchbar-bg {
+    display: none !important;
+  }
+}
+
+/* Phones only */
+@media (max-width: 576px) {
+  .mobile-top {
+    height: 56px;
+    padding: 6px 8px;
+  }
+
+  .mobile-top .nav-icon i {
+    font-size: 1.1rem;
+  }
+
+  .mobile-brand img {
+    height: 34px !important;
+  }
+}
+
+/* Desktop view restore */
+/* Navbar responsive visibility fix */
+@media (max-width: 991px) {
+  .navbar .container-fluid { display: none !important; }
+  .mobile-top { display: flex !important; }
+}
+
+@media (min-width: 992px) {
+  .mobile-top { display: none !important; }
+  .navbar .container-fluid { display: flex !important; }
+}
+
+/* ✅ FINAL MOBILE DROPDOWN FIX — CLEAN VERSION */
+.mobile-top {
+  position: relative;
+  z-index: 1030; /* Below offcanvas (1055) but above regular content */
+}
+
+/* Dropdown menu styling */
+.mobile-top .dropdown-menu {
+  position: absolute !important;
+  top: 100% !important;
+  right: 0 !important;
+  background: #fff !important;
+  border: 1px solid #ddd !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  min-width: 140px;
+  display: none;
+  z-index: 1040 !important; /* Below offcanvas (1055) */
+  overflow: visible !important;
+}
+
+/* Show when dropdown is toggled */
+.mobile-top .dropdown-menu.show {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Dropdown items */
+.mobile-top .dropdown-item {
+  color: #222 !important;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.mobile-top .dropdown-item:hover {
+  background: #f8f9fa;
+  color: #ff8c00 !important;
+}
+
+/* Prevent being hidden under sticky header */
+.navbar,
+.sticky-top {
+  overflow: visible !important;
+  z-index: 1020 !important; /* Below mobile-top and offcanvas */
+}
+
+.top-bar {
+  overflow: visible !important;
+  z-index: 1010 !important; /* Below navbar */
+}
+
+/* Ensure other parts don’t interfere */
+.carousel,
+.main-light-bg {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple iPhone 15 Pro, 128GB, Blue Titanium - Unlocked (Renewed Premium)</title>
+    <!-- Site CSS and frameworks (added to match products page) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+        }
+
+        body {
+            font-family: "Amazon Ember", Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.4;
+            color: #0F1111;
+            background-color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* Header - Hidden */
+        /* .amazon-header {
+            display: none;
+        } */
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 14px 0;
+            font-size: 12px;
+            background: #FFFFFF;
+        }
+
+        .breadcrumb-container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .breadcrumb a {
+            color: #007185;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #C7511F;
+            text-decoration: underline;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 14px 15px;
+            display: grid;
+            grid-template-columns: 40% 35% 25%;
+            gap: 20px;
+        }
+
+        /* Left Column - Images */
+        .product-images {
+            padding-right: 20px;
+        }
+
+        .image-thumbnails {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-right: 12px;
+            float: left;
+            width: 40px;
+        }
+
+        .thumbnail {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #DDD;
+            border-radius: 4px;
+            cursor: pointer;
+            object-fit: cover;
+            transition: border-color 0.2s;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #007185;
+            border-width: 2px;
+        }
+
+        .main-image-container {
+            margin-left: 52px;
+            text-align: center;
+        }
+
+        .main-image {
+            max-width: 100%;
+            max-height: 500px;
+            border: 1px solid #DDD;
+            border-radius: 4px;
+        }
+
+        .image-zoom-hint {
+            font-size: 11px;
+            color: #565959;
+            margin-top: 8px;
+        }
+
+        /* Middle Column - Product Info */
+        .product-info {
+            padding: 0 20px;
+        }
+
+        .product-title {
+            font-size: 24px;
+            line-height: 1.3;
+            font-weight: normal;
+            color: #0F1111;
+            margin-bottom: 4px;
+        }
+
+        .brand-link {
+            color: #007185;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 4px;
+            display: inline-block;
+        }
+
+        .brand-link:hover {
+            color: #C7511F;
+            text-decoration: underline;
+        }
+
+        .rating-section {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            gap: 8px;
+        }
+
+        .stars {
+            color: #FF9900;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .rating-link {
+            color: #007185;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .rating-link:hover {
+            color: #C7511F;
+            text-decoration: underline;
+        }
+
+        .choice-badge {
+            background: #FF9900;
+            color: #0F1111;
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 8px 0;
+            display: inline-block;
+            border-radius: 4px;
+        }
+
+        .price-section {
+            margin: 12px 0;
+        }
+
+        .price-symbol {
+            font-size: 13px;
+            color: #565959;
+            vertical-align: top;
+        }
+
+        .price-whole {
+            font-size: 28px;
+            font-weight: normal;
+            color: #B12704;
+        }
+
+        .price-decimal {
+            font-size: 18px;
+            color: #B12704;
+            vertical-align: top;
+        }
+
+        .list-price {
+            color: #565959;
+            text-decoration: line-through;
+            font-size: 14px;
+            margin-left: 8px;
+        }
+
+        .savings {
+            color: #CC0C39;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .prime-badge {
+            color: #007185;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .prime-logo {
+            background: #007185;
+            color: white;
+            padding: 2px 6px;
+            font-size: 12px;
+            margin-right: 4px;
+            border-radius: 2px;
+        }
+
+        .feature-bullets {
+            margin: 16px 0;
+        }
+
+        .feature-bullets ul {
+            list-style: none;
+            padding-left: 16px;
+        }
+
+        .feature-bullets li {
+            margin: 4px 0;
+            position: relative;
+            line-height: 1.4;
+        }
+
+        .feature-bullets li:before {
+            content: "•";
+            position: absolute;
+            left: -16px;
+            color: #565959;
+        }
+
+        .about-section {
+            margin: 20px 0;
+            padding: 14px;
+            border: 1px solid #DDD;
+            border-radius: 8px;
+        }
+
+        .about-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .about-content {
+            line-height: 1.4;
+        }
+
+        .variation-section {
+            margin: 16px 0;
+        }
+
+        .variation-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 56px;
+            height: 56px;
+            border: 1px solid #DDD;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            text-align: center;
+            transition: border-color 0.2s;
+            position: relative;
+        }
+
+        .color-option:hover {
+            border-color: #007185;
+        }
+
+        .color-option.selected {
+            border-color: #007185;
+            border-width: 2px;
+        }
+
+        .color-option.selected:after {
+            content: "✓";
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            background: #007185;
+            color: white;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .storage-options {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .storage-option {
+            padding: 8px 16px;
+            border: 1px solid #DDD;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .storage-option:hover {
+            border-color: #007185;
+        }
+
+        .storage-option.selected {
+            border-color: #007185;
+            background: #E3F2FD;
+        }
+
+        /* Right Column - Buy Box */
+        .buy-box {
+            border: 1px solid #DDD;
+            border-radius: 8px;
+            padding: 14px;
+            height: fit-content;
+        }
+
+        .buy-box-price {
+            font-size: 18px;
+            color: #B12704;
+            margin-bottom: 8px;
+        }
+
+        .delivery-info {
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        .delivery-info strong {
+            color: #007185;
+        }
+
+        .stock-info {
+            color: #007600;
+            font-weight: bold;
+            margin: 8px 0;
+            font-size: 18px;
+        }
+
+        .quantity-section {
+            margin: 12px 0;
+        }
+
+        .quantity-label {
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+
+        .quantity-dropdown {
+            width: 80px;
+            padding: 8px;
+            border: 1px solid #DDD;
+            border-radius: 8px;
+            background: #F0F2F2;
+        }
+
+        .buy-buttons {
+            margin: 12px 0;
+        }
+
+        .add-to-cart-btn {
+            background: #FFD814;
+            border: 1px solid #FCD200;
+            border-radius: 20px;
+            padding: 10px 20px;
+            width: 100%;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #F7CA00;
+        }
+
+        .buy-now-btn {
+            background: #FF9900;
+            border: 1px solid #FF8F00;
+            border-radius: 20px;
+            padding: 10px 20px;
+            width: 100%;
+            font-size: 14px;
+            cursor: pointer;
+            color: #0F1111;
+            transition: background-color 0.2s;
+        }
+
+        .buy-now-btn:hover {
+            background: #FA8900;
+        }
+
+        .secure-transaction {
+            font-size: 12px;
+            color: #007185;
+            text-align: center;
+            margin: 8px 0;
+        }
+
+        .sold-by {
+            margin: 12px 0;
+            font-size: 14px;
+            padding: 8px 0;
+            border-top: 1px solid #DDD;
+        }
+
+        .sold-by-link {
+            color: #007185;
+            text-decoration: none;
+        }
+
+        .sold-by-link:hover {
+            color: #C7511F;
+            text-decoration: underline;
+        }
+
+        .add-to-list {
+            color: #007185;
+            font-size: 13px;
+            text-decoration: none;
+            display: block;
+            margin: 8px 0;
+        }
+
+        .add-to-list:hover {
+            color: #C7511F;
+            text-decoration: underline;
+        }
+
+        /* Product Details Tabs */
+        .product-details {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+        }
+
+        .details-section {
+            border-top: 1px solid #DDD;
+            padding-top: 20px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .tech-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .detail-table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .detail-table th,
+        .detail-table td {
+            padding: 8px 12px;
+            text-align: left;
+            border-bottom: 1px solid #DDD;
+            font-size: 14px;
+        }
+
+        .detail-table th {
+            font-weight: bold;
+            background: #F7F8F8;
+            width: 40%;
+        }
+
+        /* Customer Reviews Preview */
+        .reviews-preview {
+            margin: 20px 0;
+        }
+
+        /* Recommended Products */
+        .recommended-section {
+            margin: 24px 0 8px 0;
+            /* full-bleed so it fits screen width */
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+            padding-left: 15px;
+            padding-right: 15px;
+            width: 100vw;
+            max-width: 100vw;
+        }
+
+        .recommended-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .recommended-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .rec-card {
+            border: 1px solid #DDD;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #FFFFFF;
+        }
+
+        .rec-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .rec-body {
+            padding: 10px 12px;
+        }
+
+        .rec-title {
+            font-size: 14px;
+            line-height: 1.3;
+            height: 36px;
+            overflow: hidden;
+        }
+
+        .rec-stars {
+            color: #FF9900;
+            font-size: 13px;
+            margin: 6px 0 4px 0;
+        }
+
+        .rec-badge {
+            display: inline-block;
+            background: #CC0C39;
+            color: #FFFFFF;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin: 6px 0;
+        }
+
+        .rec-price {
+            margin-top: 6px;
+        }
+
+        .rec-price .price-symbol { font-size: 12px; color: #565959; }
+        .rec-price .price-whole { font-size: 20px; color: #B12704; }
+        .rec-price .price-decimal { font-size: 14px; color: #B12704; vertical-align: top; }
+        .rec-mrp { color: #565959; text-decoration: line-through; font-size: 12px; margin-left: 6px; }
+        .rec-savings { color: #CC0C39; font-size: 12px; font-weight: bold; margin-left: 6px; }
+
+        .review-summary {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 16px;
+        }
+
+        .review-stars-large {
+            font-size: 20px;
+            color: #FF9900;
+        }
+
+        .review-breakdown {
+            font-size: 14px;
+        }
+
+        .recent-review {
+            border: 1px solid #DDD;
+            border-radius: 8px;
+            padding: 14px;
+            margin: 12px 0;
+            background: #FAFAFA;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .reviewer-name {
+            font-weight: bold;
+        }
+
+        .review-date {
+            color: #565959;
+            font-size: 13px;
+        }
+
+        .review-text {
+            line-height: 1.4;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr 300px;
+                gap: 15px;
+            }
+
+            .buy-box {
+                grid-row: 1;
+                grid-column: 2;
+            }
+
+            .product-info {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .product-images {
+                grid-column: 1 / -1;
+                grid-row: 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .search-bar {
+                order: 2;
+                margin: 0;
+                max-width: 100%;
+            }
+
+            .image-thumbnails {
+                flex-direction: row;
+                width: 100%;
+                float: none;
+                margin-bottom: 12px;
+            }
+
+            .main-image-container {
+                margin-left: 0;
+            }
+
+            .tech-details {
+                grid-template-columns: 1fr;
+            }
+
+            .recommended-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+        }
+    </style>
+</head>
+    <body>
+            <!-- Top bar + Navbar (copied from products.html) -->
+            <!-- Top bar -->
+            <!--<div class="bg-light py-1 small">
+                <div class="d-flex align-items-center w-100" style="width: 100vw;">
+                    <div class="ms-3">
+                        <a href="#" class="me-2">Login</a> | <a href="#" class="ms-2">signin</a>
+                    </div>
+                    <div class="ms-auto pe-4">
+                        <span style="color: black;">Need help? Call Us: </span><span style="color: #ff8c00;">+1800 900000</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+                <div class="d-flex align-items-center w-100" style="width: 100vw;">
+                    <div class="container d-flex align-items-center p-0 m-0" style="max-width: 1100px;">
+                        <a class="navbar-brand ms-3 me-4 d-flex align-items-center" href="#" style="text-decoration: none;">
+                            <img src="C:\\Users\\mohith\\Desktop\\logo.jpg" alt="Xpressouq Logo" style="height:68px; width:auto; display:block; margin-left:24px;">
+                        </a>
+                        <div class="d-flex ms-4" style="width: 500px;">
+                            <div class="input-group searchbar-bg">
+                                <div class="dropdown" style="min-width: 150px; max-width: 180px;">
+                                    <button class="btn dropdown-toggle categories-dropdown w-100 text-start ps-4 pe-6 d-flex justify-content-between align-items-center" type="button" id="allCategoriesDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="background: #fff; border: none; font-weight: 400; color: #111; box-shadow: none;">
+                                        <span>All Categories</span>
+                                    </button>
+                                    <ul class="dropdown-menu w-100" aria-labelledby="allCategoriesDropdown">
+                                        <li><a class="dropdown-item text-wrap" href="products.html?category=fresh-arrival">Fresh arrival</a></li>
+                                        <li><a class="dropdown-item text-wrap" href="products.html?category=super-deals">Super deals</a></li>
+                                        <li><a class="dropdown-item text-wrap" href="products.html?category=home-and-living">Home and Living</a></li>
+                                        <li><a class="dropdown-item text-wrap" href="products.html?category=electronic-and-tools">Electronics and Tools</a></li>
+                                        <li><a class="dropdown-item text-wrap" href="products.html?category=beauty-and-health">Beauty and Health</a></li>
+                                        <li><a class="dropdown-item text-wrap" href="products.html?category=watches-and-sunglasses">Watches and Sunglasses</a></li>
+                                        <li><a class="dropdown-item text-wrap" href="products.html?category=audio-and-sound">Audio and Sound</a></li>
+                                    </ul>
+                                </div>
+                                <span class="search-divider"></span>
+                                <input name="q" class="form-control" type="search" placeholder="Search products">
+                                <button class="btn" type="submit">
+                                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <circle cx="11" cy="11" r="8" stroke="#757575" stroke-width="2" fill="none"/>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="#757575" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ms-auto d-flex align-items-center justify-content-end pe-3" style="height: 100%; min-width: 220px;">
+                        <ul class="navbar-nav d-flex flex-row align-items-center">
+                            <li class="nav-item dropdown me-3">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="min-width: 100px;">
+                                    <span class="me-1">Language</span>
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="languageDropdown">
+                                    <li><a class="dropdown-item" href="#">English</a></li>
+                                    <li><a class="dropdown-item" href="#">Arabic</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown me-3">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center country-dropdown-header" href="#" id="countryDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="min-width: 110px;">
+                                    <img src="https://flagcdn.com/24x18/ae.png" alt="UAE" style="width:24px;height:18px;object-fit:cover;" class="me-1"> <span class="me-1">UAE</span>
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="countryDropdown">
+                                    <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/ae.png" alt="UAE" class="me-2">UAE</a></li>
+                                    <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/sa.png" alt="Saudi" class="me-2">Saudi</a></li>
+                                    <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/kw.png" alt="Kuwait" class="me-2">Kuwait</a></li>
+                                    <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/qa.png" alt="Qatar" class="me-2">Qatar</a></li>
+                                    <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/om.png" alt="Oman" class="me-2">Oman</a></li>
+                                    <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/bh.png" alt="Bahrain" class="me-2">Bahrain</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item me-3">
+                                <a class="nav-link d-flex align-items-center" href="#">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" class="me-1">
+                                        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                                    </svg>
+                                    <span class="badge bg-warning rounded-pill" style="font-size: 10px; position: absolute; top: 8px; margin-left: 12px;"></span>
+                                    Cart
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link d-flex align-items-center" href="#" id="accountDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="padding-right: 0.5rem;">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" class="me-1">
+                                        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/>
+                                    </svg>
+                                    Account
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="accountDropdown" style="left: -30px; min-width: 150px;">
+                                    <li><a class="dropdown-item" href="#">My Account</a></li>
+                                    <li><a class="dropdown-item" href="#">My Wish list</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Navigation Bar (copied) -->
+      <!-- Main Navigation Bar (moved below navbar) -->
+<nav class="main-nav-bar border-top border-bottom py-1 bg-white">
+  <div class="d-flex align-items-center w-100" style="width: 100vw;">
+  <div class="container p-0 m-0" style="max-width: 1100px;">
+  <ul class="nav mb-0 flex-nowrap flex-grow-1 justify-content-start">
+    <li class="nav-item"><a class="nav-link nav-home active ps-1 pe-2" href="Home.html">Home</a></li>
+        <li class="nav-item dropdown text-center">
+            <a class="nav-link dropdown-toggle" href="#" id="productsDropdownAudio" role="button" data-bs-toggle="dropdown" aria-expanded="false">Audio and Sounds</a>
+            <ul class="dropdown-menu" aria-labelledby="productsDropdownAudio">
+        <li><a class="dropdown-item" href="products.html?category=Earphones">Earphones</a></li>
+        <li><a class="dropdown-item" href="products.html?category=Headphones">Headphones</a></li>
+        <li><a class="dropdown-item" href="products.html?category=Speakers">Speakers</a></li>
+      </ul>
+    </li>
+    <li class="nav-item dropdown text-center">
+            <a class="nav-link dropdown-toggle" href="#" id="productsDropdownElectronic" role="button" data-bs-toggle="dropdown" aria-expanded="false">Electronic</a>
+                 <ul class="dropdown-menu" aria-labelledby="productsDropdownElectronic">
+        <li><a class="dropdown-item" href="products.html?category=car-accessories">car accessories</a></li>
+        <li><a class="dropdown-item" href="products.html?category=computer-accessories">computer accessories</a></li>
+        <li><a class="dropdown-item" href="products.html?category=mobile-accessories">mobile accessories</a></li>
+      </ul>
+      </li>
+  <li class="nav-item"><a class="nav-link" href="products.html?category=Home-and-Living">Home and Living</a></li>
+    <li class="nav-item dropdown text-center">
+        <a class="nav-link dropdown-toggle" href="#" id="productsDropdownHome" role="button" data-bs-toggle="dropdown" aria-expanded="false">Home and Living</a>
+            <ul class="dropdown-menu" aria-labelledby="productsDropdownHome">
+        <li><a class="dropdown-item" href="products.html?category=Blankets">Blankets</a></li>
+        <li><a class="dropdown-item" href="products.html?category=Household">Household</a></li>
+      </ul>
+      </li>
+    <li class="nav-item"><a class="nav-link" href="products.html?category=Electronic-and-Tools">Electronics and Tools</a></li>
+    <li class="nav-item dropdown text-center">
+            <a class="nav-link dropdown-toggle" href="#" id="productsDropdownBeauty" role="button" data-bs-toggle="dropdown" aria-expanded="false">Beauty and Health</a>
+            <ul class="dropdown-menu" aria-labelledby="productsDropdownBeauty">
+                <li><a class="dropdown-item" href="products.html?category=Mens-accessories">Mens accessories</a></li>
+                <li><a class="dropdown-item" href="products.html?category=Womens-accessories">Womens accessories</a></li>
+            </ul>
+    </li>
+  <li class="nav-item"><a class="nav-link" href="products.html?category=Watches-and-Sunglasses">Watches and Sunglasses</a></li>
+  <li class="nav-item"><a class="nav-link" href="products.html?category=Fresh-arrivals">Fresh arrivals</a></li>
+  <li class="nav-item"><a class="nav-link" href="products.html?category=Super-Deals">Super Deals</a></li>
+
+ 
+    </ul>
+  </div>
+  
+    </div>
+  </div>
+</nav>
+
+    </header> 
+
+    <!-- Breadcrumb -->
+    <!-- <nav class="breadcrumb">
+        <div class="breadcrumb-container">
+            <a href="#">Cell Phones & Accessories</a> › <a href="#">Cell Phones</a> › <a href="#">Smartphones</a>
+        </div>
+    </nav> -->
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Product Images -->
+        <div class="product-images">
+            <div class="image-thumbnails">
+                <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=40&h=40&fit=crop&auto=format" alt="iPhone front view" class="thumbnail active" onclick="changeMainImage(this, 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500&h=500&fit=crop&auto=format')">
+                <img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=40&h=40&fit=crop&auto=format" alt="iPhone side view" class="thumbnail" onclick="changeMainImage(this, 'https://images.unsplash.com/photo-1580910051074-3eb694886505?w=500&h=500&fit=crop&auto=format')">
+                <img src="https://images.unsplash.com/photo-1574755393849-623942496936?w=40&h=40&fit=crop&auto=format" alt="iPhone back view" class="thumbnail" onclick="changeMainImage(this, 'https://images.unsplash.com/photo-1574755393849-623942496936?w=500&h=500&fit=crop&auto=format')">
+                <img src="https://images.unsplash.com/photo-1567581935884-3349723552ca?w=40&h=40&fit=crop&auto=format" alt="iPhone detail view" class="thumbnail" onclick="changeMainImage(this, 'https://images.unsplash.com/photo-1567581935884-3349723552ca?w=500&h=500&fit=crop&auto=format')">
+                <img src="https://images.unsplash.com/photo-1605787020600-b9ebd5df1d07?w=40&h=40&fit=crop&auto=format" alt="iPhone accessories" class="thumbnail" onclick="changeMainImage(this, 'https://images.unsplash.com/photo-1605787020600-b9ebd5df1d07?w=500&h=500&fit=crop&auto=format')">
+                <img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=40&h=40&fit=crop&auto=format" alt="iPhone camera view" class="thumbnail" onclick="changeMainImage(this, 'https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=500&h=500&fit=crop&auto=format')">
+            </div>
+            <div class="main-image-container">
+                <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=500&h=500&fit=crop&auto=format" alt="iPhone 15 Pro Blue Titanium" class="main-image" id="mainProductImage">
+                <div class="image-zoom-hint">Roll over image to zoom in</div>
+            </div>
+        </div>
+
+        <!-- Product Information -->
+        <div class="product-info">
+            <a href="#" class="brand-link">Visit the Apple Store</a>
+            <h1 class="product-title">Apple iPhone 15 Pro, 128GB, Blue Titanium - Unlocked (Renewed Premium)</h1>
+            
+            <div class="rating-section">
+                <span class="stars">★★★★☆</span>
+                <a href="#" class="rating-link">4.4 out of 5 stars</a>
+                <span class="rating-link">2,547 ratings</span>
+            </div>
+
+            <div class="choice-badge">Editor's Choice</div>
+
+            <div class="price-section">
+                <span class="price-symbol">$</span>
+                <span class="price-whole">849</span>
+                <span class="price-decimal">99</span>
+                <span class="list-price">List Price: $999.00</span>
+                <div class="savings">Save $149.01 (15%)</div>
+            </div>
+
+            <div class="prime-badge">
+                <span class="prime-logo">prime</span>
+                FREE delivery <strong>Tuesday, September 26</strong>. Details
+            </div>
+
+            <div class="feature-bullets">
+                <ul>
+                    <li><strong>FORGED IN TITANIUM</strong> — iPhone 15 Pro has a strong and light aerospace-grade titanium design with a textured matte-glass back. It also features a Customizable Action Button for your most-used feature.</li>
+                    <li><strong>ADVANCED CAMERA SYSTEM</strong> — Get incredible detail with a 48MP Main camera. Capture super high-resolution photos with more color and detail using the 2x Telephoto option.</li>
+                    <li><strong>POWERFUL A17 PRO CHIP</strong> — A pro-class GPU makes mobile games feel so immersive, with rich environments and realistic characters.</li>
+                    <li><strong>USB-C CONNECTIVITY</strong> — The new USB-C connector lets you charge your Mac or iPad with the same cable as your iPhone 15 Pro.</li>
+                    <li><strong>VITAL SAFETY FEATURES</strong> — If your car breaks down when you're off the grid, you can get help with Roadside Assistance via satellite.</li>
+                </ul>
+            </div>
+
+            <div class="about-section">
+                <div class="about-title">About this item</div>
+                <div class="about-content">
+                    This pre-owned product has been professionally inspected, tested and cleaned by qualified vendors. There will be no visible cosmetic imperfections when held at an arm's length. Products with batteries will exceed 80% capacity relative to new.
+                </div>
+            </div>
+
+            <!-- Color and Storage Options -->
+            <div class="variation-section">
+                <div class="variation-title">Color: <span id="selectedColor">Blue Titanium</span></div>
+                <div class="color-options">
+                    <div class="color-option selected" style="background: linear-gradient(45deg, #4A90E2, #7B68EE);" onclick="selectColor(this, 'Blue Titanium')" title="Blue Titanium"></div>
+                    <div class="color-option" style="background: linear-gradient(45deg, #2C3E50, #34495E);" onclick="selectColor(this, 'Black Titanium')" title="Black Titanium"></div>
+                    <div class="color-option" style="background: linear-gradient(45deg, #BDC3C7, #ECF0F1);" onclick="selectColor(this, 'White Titanium')" title="White Titanium"></div>
+                    <div class="color-option" style="background: linear-gradient(45deg, #D4AF37, #F1C40F);" onclick="selectColor(this, 'Natural Titanium')" title="Natural Titanium"></div>
+                </div>
+
+                <div class="variation-title" style="margin-top: 16px;">Storage: <span id="selectedStorage">128GB</span></div>
+                <div class="storage-options">
+                    <div class="storage-option selected" onclick="selectStorage(this, '128GB', '$849.99')">128GB</div>
+                    <div class="storage-option" onclick="selectStorage(this, '256GB', '$949.99')">256GB</div>
+                    <div class="storage-option" onclick="selectStorage(this, '512GB', '$1149.99')">512GB</div>
+                    <div class="storage-option" onclick="selectStorage(this, '1TB', '$1349.99')">1TB</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buy Box -->
+        <div class="buy-box">
+            <div class="buy-box-price">$849.99</div>
+            <div class="delivery-info">
+                <strong>FREE delivery</strong> Tuesday, September 26<br>
+                Or fastest delivery <strong>Tomorrow, September 25</strong>. Order within <span style="color: #007600;">4 hrs 23 mins</span>
+            </div>
+            
+            <div class="stock-info">In Stock</div>
+            
+            <div class="quantity-section">
+                <div class="quantity-label">Qty:</div>
+                <select class="quantity-dropdown">
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                </select>
+            </div>
+
+            <div class="buy-buttons">
+                <button class="add-to-cart-btn" onclick="addToCart()">Add to Cart</button>
+                <button class="buy-now-btn" onclick="buyNow()">Buy Now</button>
+            </div>
+
+            <div class="secure-transaction">
+                🔒 Secure transaction
+            </div>
+
+            <div class="sold-by">
+                Ships from: <strong>TechStore</strong><br>
+                Sold by: <a href="#" class="sold-by-link">Premium Electronics</a>
+            </div>
+
+            <a href="#" class="add-to-list">Add to List</a>
+        </div>
+
+        <!-- Product Details -->
+        <div class="product-details">
+            <div class="details-section">
+                <h2 class="section-title">Product details</h2>
+                <div class="tech-details">
+                    <table class="detail-table">
+                        <tr><th>Brand</th><td>Apple</td></tr>
+                        <tr><th>Model Name</th><td>iPhone 15 Pro</td></tr>
+                        <tr><th>Wireless Carrier</th><td>Unlocked</td></tr>
+                        <tr><th>Operating System</th><td>iOS 17</td></tr>
+                        <tr><th>Cellular Technology</th><td>5G</td></tr>
+                        <tr><th>Memory Storage Capacity</th><td>128 GB</td></tr>
+                        <tr><th>Connectivity Technology</th><td>Bluetooth, Wi-Fi, USB</td></tr>
+                        <tr><th>Color</th><td>Blue Titanium</td></tr>
+                    </table>
+                    <table class="detail-table">
+                        <tr><th>Screen Size</th><td>6.1 Inches</td></tr>
+                        <tr><th>Display Technology</th><td>OLED</td></tr>
+                        <tr><th>Photo Sensor Technology</th><td>CMOS</td></tr>
+                        <tr><th>Camera Resolution</th><td>48 MP</td></tr>
+                        <tr><th>Video Capture Resolution</th><td>4K</td></tr>
+                        <tr><th>Battery Life</th><td>Up to 23 hours video playback</td></tr>
+                        <tr><th>Charging Technology</th><td>USB-C, Wireless</td></tr>
+                        <tr><th>Water Resistance Level</th><td>IP68</td></tr>
+                    </table>
+                </div>
+            </div>
+
+         
+
+    <script>
+        function changeMainImage(thumbnail, newSrc) {
+            // Remove active class from all thumbnails
+            document.querySelectorAll('.thumbnail').forEach(img => img.classList.remove('active'));
+            
+            // Add active class to clicked thumbnail
+            thumbnail.classList.add('active');
+            
+            // Change main image
+            document.getElementById('mainProductImage').src = newSrc;
+        }
+
+        function selectColor(colorElement, colorName) {
+            // Remove selected class from all color options
+            document.querySelectorAll('.color-option').forEach(option => option.classList.remove('selected'));
+            
+            // Add selected class to clicked option
+            colorElement.classList.add('selected');
+            
+            // Update selected color text
+            document.getElementById('selectedColor').textContent = colorName;
+        }
+
+        function selectStorage(storageElement, storageName, price) {
+            // Remove selected class from all storage options
+            document.querySelectorAll('.storage-option').forEach(option => option.classList.remove('selected'));
+            
+            // Add selected class to clicked option
+            storageElement.classList.add('selected');
+            
+            // Update selected storage text and price
+            document.getElementById('selectedStorage').textContent = storageName;
+            document.querySelector('.buy-box-price').textContent = price;
+            document.querySelector('.price-whole').textContent = price.slice(1, -3);
+        }
+
+        function addToCart() {
+            alert('Added to Cart! 🛒\n\nProduct: iPhone 15 Pro (' + document.getElementById('selectedStorage').textContent + ')\nColor: ' + document.getElementById('selectedColor').textContent + '\nPrice: ' + document.querySelector('.buy-box-price').textContent);
+        }
+
+        function buyNow() {
+            alert('Redirecting to checkout... 🚀\n\nYour order:\niPhone 15 Pro (' + document.getElementById('selectedStorage').textContent + ')\nColor: ' + document.getElementById('selectedColor').textContent + '\nTotal: ' + document.querySelector('.buy-box-price').textContent);
+        }
+
+        // Add image hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainImage = document.getElementById('mainProductImage');
+            
+            mainImage.addEventListener('mouseover', function() {
+                this.style.transform = 'scale(1.1)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            mainImage.addEventListener('mouseout', function() {
+                this.style.transform = 'scale(1)';
+            });
+                });
+
+        </script>
+
+        <!-- Footer (copied from products.html) -->
+        <footer class="bg-white mt-5 pt-4 border-top">
+            <div class="border-t border-gray-200 py-6 mx-3">
+                <div class="flex flex-col md:flex-row items-center justify-between  mx-auto gap-6">
+                    <div class="text-sm text-gray-600 text-center md:text-left ">
+                        © 2025, <span class="text-orange-500 font-semibold"></span> | All rights reserved | 
+                        The Website is made with 💚 by <span class="text-orange-500 font-semibold">D&D Cloud</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-sm text-gray-600 mb-2">Secured Payment Gateways</div>
+                        <div class="flex justify-center items-center space-x-3">
+                            <div class="flex flex-row items-center gap-2">
+                                <img src="https://img.icons8.com/color/40/visa.png" class="card-logo" alt="Visa">
+                                <img src="https://img.icons8.com/color/40/mastercard.png" class="card-logo" alt="MasterCard">
+                                <img src="https://img.icons8.com/color/40/maestro.png" class="card-logo" alt="Maestro">
+                                <img src="https://img.icons8.com/color/40/amex.png" class="card-logo" alt="Amex">
+                                <img src="https://img.icons8.com/color/40/discover.png" class="card-logo" alt="Discover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            // Enhanced dropdown and floating electronics panel behavior (copied from products.html)
+            (function() {
+                var electronicsToggle = document.getElementById('electronicsMenu');
+                var electronicsPanel = document.getElementById('electronicsPanel');
+                var allCategoriesBtn = document.getElementById('allCategoriesDropdown');
+                var mainDropdownMenu = document.querySelector('#allCategoriesDropdown + .dropdown-menu');
+
+                function positionPanel() {
+                    if (!electronicsPanel || !electronicsToggle) return;
+                    var itemRect = electronicsToggle.getBoundingClientRect();
+                    var panelRect = electronicsPanel.getBoundingClientRect();
+                    var left = itemRect.right + 6 + window.scrollX;
+                    var top = itemRect.top + window.scrollY;
+                    if (left + panelRect.width > window.innerWidth - 12) {
+                        left = itemRect.left + window.scrollX - panelRect.width - 6;
+                    }
+                    if (left < 12) left = 12;
+                    if (top + panelRect.height > window.innerHeight + window.scrollY - 12) {
+                        top = window.innerHeight + window.scrollY - panelRect.height - 12;
+                    }
+                    electronicsPanel.style.top = top + 'px';
+                    electronicsPanel.style.left = left + 'px';
+                }
+
+                function toggleElectronicsPanel(show) {
+                    if (!electronicsPanel) return;
+                    if (show) {
+                        positionPanel();
+                        electronicsPanel.classList.add('show');
+                        electronicsPanel.setAttribute('aria-hidden','false');
+                    } else {
+                        electronicsPanel.classList.remove('show');
+                        electronicsPanel.setAttribute('aria-hidden','true');
+                    }
+                }
+
+                document.addEventListener('click', function (e) {
+                    var toggle = e.target.closest('.dropdown-item.dropdown-toggle');
+                    if (!toggle) return;
+
+                    if (toggle.id === 'electronicsMenu') {
+                        return;
+                    }
+
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    var parentLi = toggle.parentElement;
+                    var submenu = parentLi.querySelector('.dropdown-menu');
+                    if (!submenu) return;
+
+                    var isShown = submenu.classList.contains('show');
+                    var siblings = parentLi.parentElement.querySelectorAll('.dropend .dropdown-menu.show');
+                    siblings.forEach(function(sib) { if (sib !== submenu) sib.classList.remove('show'); });
+                    if (isShown) submenu.classList.remove('show'); else submenu.classList.add('show');
+                });
+
+                document.addEventListener('click', function (e) {
+                    if (!electronicsPanel) return;
+                    if (electronicsPanel.classList.contains('show')) {
+                        if (e.target.closest('#electronicsPanel') || e.target.closest('#electronicsMenu')) return;
+                        if (e.target.closest('#allCategoriesDropdown') || e.target.closest('#allCategoriesDropdown + .dropdown-menu')) return;
+                        toggleElectronicsPanel(false);
+                    }
+                }, true);
+
+                var allDropdown = allCategoriesBtn ? allCategoriesBtn.closest('.dropdown') : null;
+                if (allDropdown) {
+                    allDropdown.addEventListener('hide.bs.dropdown', function () {
+                        toggleElectronicsPanel(false);
+                        var nested = allDropdown.querySelectorAll('.dropdown-menu.show');
+                        nested.forEach(function(n) { n.classList.remove('show'); });
+                    });
+                }
+
+                window.addEventListener('resize', function() { if (electronicsPanel && electronicsPanel.classList.contains('show')) positionPanel(); });
+                window.addEventListener('scroll', function() { if (electronicsPanel && electronicsPanel.classList.contains('show')) positionPanel(); });
+
+            })();
+        </script>
+        <script>
+            // Prefill search box on products page from ?q= URL param
+            (function() {
+                try {
+                    var params = new URLSearchParams(window.location.search);
+                    var q = params.get('q');
+                    if (q) {
+                        var input = document.querySelector('input[name="q"]');
+                        if (input) input.value = q;
+                    }
+                } catch (e) { /* ignore in old browsers */ }
+            })();
+        </script>
+                    <script>
+        // Open/close main navigation dropdowns on hover for desktop
+        (function(){
+            function activateNavHover() {
+                var mq = window.matchMedia('(min-width: 992px)');
+                var items = document.querySelectorAll('.main-nav-bar .nav-item.dropdown');
+                items.forEach(function(item){
+                    if (item.__hoverBound) return;
+                    item.__hoverBound = true;
+                    item.addEventListener('mouseenter', function(){
+                        if (!mq.matches) return;
+                        item.classList.add('show');
+                        var menu = item.querySelector('.dropdown-menu');
+                        if (menu) menu.classList.add('show');
+                        var toggle = item.querySelector('.dropdown-toggle');
+                        if (toggle) toggle.setAttribute('aria-expanded','true');
+                    });
+                    item.addEventListener('mouseleave', function(){
+                        if (!mq.matches) return;
+                        item.classList.remove('show');
+                        var menu = item.querySelector('.dropdown-menu');
+                        if (menu) menu.classList.remove('show');
+                        var toggle = item.querySelector('.dropdown-toggle');
+                        if (toggle) toggle.setAttribute('aria-expanded','false');
+                    });
+                });
+            }
+            document.addEventListener('DOMContentLoaded', activateNavHover);
+            window.addEventListener('resize', function(){ /* handlers check width */ });
+        })();
+        </script>
+        </body>
+        </html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — Xpressouq</title>
+  <style>
+  :root{--magenta:#2ea6c9;--panel:#f1f6fb;--accent:#2b8cff;--input-bg:#fbfdff}
+    html,body{height:100%;margin:0}
+    body{font-family:Arial,Helvetica,sans-serif;background:var(--panel);display:flex;align-items:stretch}
+    .shell{width:100%;display:flex;min-height:100vh}
+
+  /* LEFT */
+  .left{flex:1;background:var(--magenta);color:#fff;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+  /* make the illustration fill the entire left column */
+  .left .illu{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  /* ensure contact and notch sit above the image */
+  .left .contact{position:absolute;bottom:18px;text-align:center;font-size:12px;opacity:0.95;line-height:1.2;z-index:3}
+  .left .contact small{display:block;margin-top:6px;color:rgba(255,255,255,0.9)}
+
+    /* seam notch */
+    .notch{position:absolute;right:-20px;top:50%;transform:translateY(-50%) rotate(45deg);width:40px;height:40px;background:var(--panel);box-shadow:0 6px 20px rgba(0,0,0,0.06);z-index:2}
+
+    /* RIGHT */
+  .right{flex:1;background:var(--panel);display:flex;align-items:center;justify-content:center;padding:60px}
+  .card{width:360px;background:#fff;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,0.06);padding:26px}
+  .card h2{margin:0 0 20px 0;font-size:28px;font-weight:700;color:#263238;text-align:center}
+  .row{margin-bottom:18px}
+  input[type=text],input[type=password]{width:100%;padding:16px;border:1px solid #e6eef6;border-radius:12px;background:var(--input-bg);font-size:16px;box-sizing:border-box}
+  .input-with-icon{position:relative}
+  /* give extra right padding so the input fits exactly inside the card when the icon is present */
+  .input-with-icon input{padding-right:48px}
+  .eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;color:#6b7280;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+  .btn{display:block;width:100%;padding:12px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+  .btn--primary{background:var(--accent);color:#fff;margin-top:6px}
+  .muted{font-size:14px;color:#6b7280;text-align:center;margin-top:8px}
+  .signup{background:#fff;border:1px solid #e6eef6;color:#263238;margin-top:12px;padding:12px}
+  .cancel{display:block;text-align:center;color:#9aa4b2;margin-top:12px;font-size:13px}
+
+    @media (max-width:880px){
+      .shell{flex-direction:column}
+      .left{height:240px}
+      .notch{display:none}
+      .right{padding:24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="left" aria-hidden="true">
+      <img class="illu" src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1600&h=500&fit=crop&crop=center" alt="shopping cart illustration">
+      <div class="notch" aria-hidden="true"></div>
+      <div class="contact">NEED HELP? LET US KNOW<br><small>+1 321 414 3341 | support@unitedcover.com</small></div>
+    </div>
+
+    <div class="right">
+      <form class="card" role="form" aria-labelledby="create-title" id="createForm">
+        <h2 id="create-title">Create Account</h2>
+
+        <label for="fullname" style="display:block;margin-bottom:8px;color:#374151;font-weight:600">Full Name</label>
+        <div class="row"><input type="text" id="fullname" name="fullname" placeholder="" required></div>
+
+        <label for="email" style="display:block;margin-bottom:8px;color:#374151;font-weight:600">Email</label>
+        <div class="row"><input type="text" id="email" name="email" placeholder="" required></div>
+
+        <label for="phone" style="display:block;margin-bottom:8px;color:#374151;font-weight:600">Phone</label>
+        <div class="row"><input type="text" id="phone" name="phone" placeholder=""></div>
+
+        <label for="password" style="display:block;margin-bottom:8px;color:#374151;font-weight:600">Password</label>
+        <div class="row input-with-icon">
+          <input type="password" id="password" name="password" required>
+          <span class="eye" onclick="togglePassword('password')" data-state="hidden">
+            <!-- eye (hidden) -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="2.5" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+
+        <label for="confirmpassword" style="display:block;margin-bottom:8px;color:#374151;font-weight:600">Confirm Password</label>
+        <div class="row input-with-icon">
+          <input type="password" id="confirmpassword" name="confirmpassword" required>
+          <span class="eye" onclick="togglePassword('confirmpassword')" data-state="hidden">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="2.5" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px;margin-bottom:8px">
+          <input type="checkbox" id="terms" required style="width:18px;height:18px">
+          <label for="terms" style="font-size:14px;color:#374151">I agree to the <a href="#" style="color:var(--accent);text-decoration:underline">Terms & Conditions</a></label>
+        </div>
+
+        <button type="submit" class="btn btn--primary">Create Account</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+// Toggle password visibility for inputs with .eye control
+function togglePassword(id){
+  var el = document.getElementById(id);
+  if(!el) return;
+  var span = el.parentElement.querySelector('.eye');
+  var isHidden = span && span.getAttribute('data-state') === 'hidden';
+  el.type = el.type === 'password' ? 'text' : 'password';
+  if(span){
+    if(isHidden){
+      span.setAttribute('data-state','visible');
+      span.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">\n              <path d="M3 3l18 18" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>\n              <path d="M9.88 9.88A3 3 0 0 0 14.12 14.12" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>\n              <path d="M2.46 12.07C3.73 7.99 7.52 5.05 12 5.05c4.48 0 8.27 2.94 9.54 7-0.39 1.24-1.06 2.36-1.95 3.34" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>\n            </svg>';
+    } else {
+      span.setAttribute('data-state','hidden');
+      span.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">\n              <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>\n              <circle cx="12" cy="12" r="2.5" stroke="#6b7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>\n            </svg>';
+    }
+  }
+}
+
+document.getElementById('createForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  alert('Account created! (Demo)');
+});
+
+// Open/close main navigation dropdowns on hover for desktop
+(function(){
+  function activateNavHover() {
+    var mq = window.matchMedia('(min-width: 992px)');
+    var items = document.querySelectorAll('.main-nav-bar .nav-item.dropdown');
+    items.forEach(function(item){
+      if (item.__hoverBound) return;
+      item.__hoverBound = true;
+      item.addEventListener('mouseenter', function(){
+        if (!mq.matches) return;
+        item.classList.add('show');
+        var menu = item.querySelector('.dropdown-menu');
+        if (menu) menu.classList.add('show');
+        var toggle = item.querySelector('.dropdown-toggle');
+        if (toggle) toggle.setAttribute('aria-expanded','true');
+      });
+      item.addEventListener('mouseleave', function(){
+        if (!mq.matches) return;
+        item.classList.remove('show');
+        var menu = item.querySelector('.dropdown-menu');
+        if (menu) menu.classList.remove('show');
+        var toggle = item.querySelector('.dropdown-toggle');
+        if (toggle) toggle.setAttribute('aria-expanded','false');
+      });
+    });
+  }
+  document.addEventListener('DOMContentLoaded', activateNavHover);
+  window.addEventListener('resize', function(){ /* handlers check width */ });
+})();
+</script>
+
+</body>
+</html>

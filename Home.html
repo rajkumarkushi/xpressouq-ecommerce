@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xpressouq Clone</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+
+  <style>
+    /* Ensure category tiles show nicely cropped images */
+    .category-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .topbar {
+  position: relative;
+  z-index: 1030; /* keeps it above content */
+}
+
+@media (max-width: 576px) {
+  .topbar .container-fluid {
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dropdown-menu {
+    font-size: 14px;
+    padding: 4px 0;
+  }
+  .dropdown-item {
+    padding: 6px 12px;
+  }
+}
+.dropdown-menu {
+  z-index: 9999 !important;
+  position: absolute !important;
+}
+.dropdown-menu {
+  z-index: 9999 !important;
+}
+.mobile-icons .dropdown-menu {
+  font-size: 14px;
+}
+
+/* Mobile Menu Styles - Professional Design */
+.mobile-menu-container {
+  padding: 0;
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-menu-container.menu-slide-out {
+  opacity: 0;
+  transform: translateX(-15px);
+}
+
+.mobile-menu-container.menu-slide-in {
+  animation: slideInFromRight 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.mobile-menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mobile-menu-item {
+  border-bottom: 1px solid #f0f0f0;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeInUp 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  position: relative;
+}
+
+.mobile-menu-item:nth-child(1) { animation-delay: 0.03s; }
+.mobile-menu-item:nth-child(2) { animation-delay: 0.06s; }
+.mobile-menu-item:nth-child(3) { animation-delay: 0.09s; }
+.mobile-menu-item:nth-child(4) { animation-delay: 0.12s; }
+.mobile-menu-item:nth-child(5) { animation-delay: 0.15s; }
+.mobile-menu-item:nth-child(6) { animation-delay: 0.18s; }
+.mobile-menu-item:nth-child(7) { animation-delay: 0.21s; }
+.mobile-menu-item:nth-child(8) { animation-delay: 0.24s; }
+.mobile-menu-item:nth-child(9) { animation-delay: 0.27s; }
+.mobile-menu-item:nth-child(n+10) { animation-delay: 0.3s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-menu-item:last-child {
+  border-bottom: none;
+}
+
+.mobile-menu-link {
+  display: block;
+  padding: 16px 20px;
+  color: #2c3e50;
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  position: relative;
+  background: #fff;
+}
+
+.mobile-menu-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #ff8c00;
+  transform: scaleY(0);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-menu-link:hover,
+.mobile-menu-link:active {
+  background: linear-gradient(90deg, #fff8f0 0%, #fff 100%);
+  color: #ff8c00;
+  transform: translateX(6px);
+  padding-left: 24px;
+}
+
+.mobile-menu-link:hover::before,
+.mobile-menu-link:active::before {
+  transform: scaleY(1);
+}
+
+.mobile-menu-arrow {
+  color: #95a5a6;
+  font-size: 13px;
+  padding-right: 20px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-menu-link:hover + .mobile-menu-arrow,
+.mobile-menu-link:hover ~ .mobile-menu-arrow {
+  transform: translateX(6px);
+  color: #ff8c00;
+}
+
+/* Professional Back Button */
+.mobile-menu-back {
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 2px solid #ecf0f1;
+  width: 100%;
+  text-align: left;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  background: linear-gradient(90deg, #f8f9fa 0%, #fff 100%);
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.mobile-menu-back::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: #ff8c00;
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobile-menu-back:hover {
+  color: #ff8c00;
+  background: linear-gradient(90deg, #fff8f0 0%, #fff 100%);
+  transform: translateX(-6px);
+  padding-left: 24px;
+}
+
+.mobile-menu-back:hover::after {
+  width: 100%;
+}
+
+.mobile-menu-back i {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-right: 8px;
+}
+
+.mobile-menu-back:hover i {
+  transform: translateX(-6px);
+}
+
+.mobile-menu-category-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2c3e50;
+  padding: 0 20px 16px 20px;
+  margin-bottom: 8px;
+  animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-bottom: 2px solid #ecf0f1;
+  position: relative;
+}
+
+.mobile-menu-category-title::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  bottom: -2px;
+  width: 60px;
+  height: 2px;
+  background: #ff8c00;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Offcanvas Professional Styling */
+.offcanvas {
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.offcanvas-header {
+  border-bottom: 2px solid #ecf0f1;
+  padding: 20px;
+  background: linear-gradient(90deg, #f8f9fa 0%, #fff 100%);
+}
+
+.offcanvas-title {
+  font-weight: 700;
+  color: #2c3e50;
+  font-size: 20px;
+}
+
+/* Smooth transition for offcanvas title */
+#mobileMenuLabel {
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#mobileMenuLabel.title-changing {
+  opacity: 0.4;
+}
+
+/* Tablet and Desktop: Ensure hover works on main nav */
+@media (min-width: 768px) {
+  .main-nav-bar .nav-item.dropdown:hover .dropdown-menu {
+    display: block !important;
+    opacity: 1;
+    visibility: visible;
+    animation: fadeInDown 0.2s ease;
+  }
+  
+  .main-nav-bar .dropdown-menu {
+    margin-top: 0;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 6px;
+    padding: 8px 0;
+    min-width: 200px;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  
+  .main-nav-bar .dropdown-item {
+    padding: 10px 20px;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  
+  .main-nav-bar .dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #ff8c00;
+    transform: translateX(4px);
+    padding-left: 24px;
+  }
+  
+  .main-nav-bar .dropdown-item::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 4px;
+    background-color: #ff8c00;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  
+  .main-nav-bar .dropdown-item:hover::before {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet view adjustments */
+@media (min-width: 768px) and (max-width: 991px) {
+  .main-nav-bar {
+    display: block !important;
+  }
+  
+  .main-nav-bar .nav {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    padding: 0 10px;
+  }
+  
+  .main-nav-bar .nav-link {
+    font-size: 0.95rem;
+    margin: 0 0.8rem;
+  }
+  
+  /* Tablet menu adjustments */
+  .mobile-menu-link {
+    padding: 14px 18px;
+    font-size: 14.5px;
+  }
+  
+  .mobile-menu-back {
+    padding: 14px 18px;
+    font-size: 14.5px;
+  }
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 767px) {
+  .mobile-menu-link {
+    padding: 15px 18px;
+  }
+  
+  .mobile-menu-back {
+    padding: 15px 18px;
+  }
+  
+  .mobile-menu-category-title {
+    font-size: 18px;
+    padding: 0 18px 14px 18px;
+  }
+  
+  .offcanvas-header {
+    padding: 18px;
+  }
+}
+/* 🖥️ Large Desktop screens (Full HD and above) */
+@media (min-width: 1440px) {
+  /* Navbar overall height & spacing */
+  .main-nav-bar {
+    padding: 1rem 0; /* increase top & bottom padding */
+  }
+
+  .main-nav-bar .nav-link {
+    font-size: 1.05rem;  /* slightly bigger text */
+    padding: 0.8rem 1.2rem; /* wider clickable area */
+  }
+
+  /* Search bar and logo adjustments */
+  .searchbar-bg input[type="text"],
+  .searchbar-bg .form-control {
+    height: 48px;
+    font-size: 1rem;
+  }
+
+  .navbar-brand img {
+    height: 70px !important; /* increase logo height a bit */
+  }
+
+  /* Topbar buttons */
+  .topbar button,
+  .topbar a {
+    font-size: 0.95rem;
+    padding: 0.6rem 1rem;
+  }
+
+  /* Dropdown menus look balanced */
+  .dropdown-menu {
+    font-size: 15px;
+    padding: 8px 0;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+<!-- ✅ Top Bar -->
+<div class="topbar bg-light py-1 small border-bottom">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    <div>
+      <a href="signin.html" class="me-2 text-decoration-none text-dark">Login</a> |
+      <a href="register.html" class="ms-2 text-decoration-none text-white">Signup</a>
+    </div>
+
+    <div class="text-end">
+      <span class="text-dark">Need help? Call Us: </span>
+      <span class="fw-semibold text-warning">+1800 900000</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <!-- Mobile compact header: search icon (left), centered logo, small icons (right) -->
+<div class="mobile-top d-flex d-lg-none w-100 align-items-center justify-content-between px-2 py-1 bg-white shadow-sm">
+    <div class="d-flex align-items-center">
+      <button class="btn btn-link mobile-menu-btn" aria-label="Menu" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18" stroke="#111" stroke-linecap="round"/></svg>
+      </button>
+      <!-- <button class="btn btn-link mobile-search-btn ms-1" aria-label="Search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8" stroke="#111"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke="#111"/></svg>
+      </button> -->
+    </div>
+    <a class="navbar-brand mobile-brand" href="products.html" style="text-decoration:none;">
+      <img src="/images/fashion.jpg" alt="Xpressouq Logo" style="height:44px; width:auto; display:block;">
+    </a>
+    <div class="d-flex align-items-center mobile-icons">
+      <!-- Language Dropdown -->
+<div class="dropdown me-2">
+  <button class="btn btn-link p-0 nav-icon d-flex align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <i class="fa fa-language fs-5 text-dark"></i>
+    <i class="fa fa-caret-down ms-1 text-dark small"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="#">English</a></li>
+    <li><a class="dropdown-item" href="#">Arabic</a></li>
+  </ul>
+</div>
+
+
+<!-- Country Dropdown -->
+<div class="dropdown me-2">
+  <button class="btn btn-link p-0 nav-icon d-flex align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <img src="https://flagcdn.com/24x18/ae.png" alt="UAE" style="width:22px;height:16px;object-fit:cover;">
+    <i class="fa fa-caret-down ms-1 text-dark small"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/ae.png" class="me-2">UAE</a></li>
+    <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/sa.png" class="me-2">Saudi</a></li>
+    <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/kw.png" class="me-2">Kuwait</a></li>
+  </ul>
+</div>
+
+
+      <!-- Search Dropdown -->
+  <!-- 🔍 Search Dropdown (with categories) -->
+<div class="dropdown me-2">
+  <button class="btn btn-link p-0 nav-icon d-flex align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <i class="fa fa-search fs-5 text-dark"></i>
+    <i class="fa fa-caret-down ms-1 text-dark small"></i>
+  </button>
+
+  <div class="dropdown-menu dropdown-menu-end p-2" style="min-width: 240px;">
+    <!-- Search input -->
+    <div class="input-group mb-2">
+      <input type="text" class="form-control form-control-sm" placeholder="Search products..." />
+      <button class="btn btn-sm btn-outline-secondary" type="button">
+        <i class="fa fa-search"></i>
+      </button>
+    </div>
+
+    <!-- Divider -->
+    <div class="dropdown-divider"></div>
+
+    <!-- Category links -->
+    <div class="px-1">
+      <p class="fw-semibold mb-1 text-secondary small">Browse Categories:</p>
+      <ul class="list-unstyled mb-0">
+        <li><a class="dropdown-item py-1" href="products.html?category=fresh-arrival">Fresh Arrivals</a></li>
+        <li><a class="dropdown-item py-1" href="products.html?category=home-and-living">Home & Living</a></li>
+        <li><a class="dropdown-item py-1" href="products.html?category=electronic-and-tools">Electronics & Tools</a></li>
+        <li><a class="dropdown-item py-1" href="products.html?category=beauty-and-health">Beauty & Health</a></li>
+        <li><a class="dropdown-item py-1" href="products.html?category=watches-and-sunglasses">Watches & Sunglasses</a></li>
+        <li><a class="dropdown-item py-1" href="products.html?category=audio-and-sound">Audio & Sound</a></li>
+        <li><a class="dropdown-item py-1" href="products.html?category=super-deals">Super Deals</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Account Dropdown -->
+  <div class="dropdown me-2">
+    <button class="btn btn-link p-0 nav-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="fa fa-user fs-5 text-dark"></i>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end" style="min-width: 160px;">
+      <li><a class="dropdown-item" href="my-account.html">My Account</a></li>
+      <li><a class="dropdown-item" href="orders.html">My Orders</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item" href="#">Logout</a></li>
+    </ul>
+  </div>
+    </div>
+  </div>
+  <div class="d-flex align-items-center w-100" style="width: 100vw;">
+    <div class="container d-flex align-items-center p-0 m-0" style="max-width: 1100px;">
+  <a class="navbar-brand ms-3 me-4 d-flex align-items-center" href="products.html" style="text-decoration: none;">
+  <img src="C:\Users\mohith\Desktop\logo.jpg" alt="Xpressouq Logo" style="height:68px; width:auto; display:block; margin-left:24px;">
+  </a>
+  <div class="d-flex ms-4" style="width: 500px;">
+        <div class="input-group searchbar-bg">
+          <div class="dropdown" style="min-width: 170px; max-width: 180px;">
+            <button class="btn dropdown-toggle categories-dropdown w-200 text-start ps-4 pe-6 d-flex justify-content-between align-items-center" type="button" id="allCategoriesDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="background: #fff; border: none; font-weight: 400; color: #111; box-shadow: none;">
+              <span>All Categories</span>
+            </button>
+            <ul class="dropdown-menu w-100" aria-labelledby="allCategoriesDropdown">
+              <li><a class="dropdown-item text-wrap" href="products.html?category=fresh-arrival">Fresh arrival</a></li>
+              <li><a class="dropdown-item text-wrap" href="products.html?category=super-deals">Super deals</a></li>
+
+              <!-- Electronics with nested submenu -->
+              <li><a class="dropdown-item text-wrap" href="products.html?category=electronics">Electronics</a></li>
+
+              <li><a class="dropdown-item text-wrap" href="products.html?category=home-and-living">Home and Living</a></li>
+              <li><a class="dropdown-item text-wrap" href="products.html?category=electronic-and-tools">Electronics and Tools</a></li>
+              <li><a class="dropdown-item text-wrap" href="products.html?category=beauty-and-health">Beauty and Health</a></li>
+              <li><a class="dropdown-item text-wrap" href="products.html?category=watches-and-sunglasses">Watches and Sunglasses</a></li>
+              <li><a class="dropdown-item text-wrap" href="products.html?category=audio-and-sound">Audio and Sound</a></li>
+            </ul>
+          </div>
+          <span class="search-divider"></span>
+          <input id="homeSearchInput" class="form-control" type="search" placeholder="Search products">
+          <button id="homeSearchBtn" class="btn" type="button">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" stroke="#757575" stroke-width="2" fill="none"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="#757575" stroke-width="2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="ms-auto d-flex align-items-center justify-content-end pe-3" style="height: 100%; min-width: 220px;">
+      <ul class="navbar-nav d-flex flex-row align-items-center">
+        <!-- Language Dropdown -->
+        <li class="nav-item dropdown me-3">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="min-width: 100px;">
+            <span class="me-1">Language</span>
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="languageDropdown">
+            <li><a class="dropdown-item" href="#">English</a></li>
+            <li><a class="dropdown-item" href="#">Arabic</a></li>
+          </ul>
+        </li>
+        <!-- Country Dropdown -->
+        <li class="nav-item dropdown me-3">
+          <a class="nav-link dropdown-toggle d-flex align-items-center country-dropdown-header" href="#" id="countryDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="min-width: 110px;">
+            <img src="https://flagcdn.com/24x18/ae.png" alt="UAE" style="width:24px;height:18px;object-fit:cover;" class="me-1"> <span class="me-1">UAE</span>
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="countryDropdown">
+            <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/ae.png" alt="UAE" style="width:24px;height:18px;object-fit:cover;" class="me-2">UAE</a></li>
+            <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/sa.png" alt="Saudi" style="width:24px;height:18px;object-fit:cover;" class="me-2">Saudi</a></li>
+            <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/kw.png" alt="Kuwait" style="width:24px;height:18px;object-fit:cover;" class="me-2">Kuwait</a></li>
+            <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/qa.png" alt="Qatar" style="width:24px;height:18px;object-fit:cover;" class="me-2">Qatar</a></li>
+            <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/om.png" alt="Oman" style="width:24px;height:18px;object-fit:cover;" class="me-2">Oman</a></li>
+            <li><a class="dropdown-item d-flex align-items-center" href="#"><img src="https://flagcdn.com/24x18/bh.png" alt="Bahrain" style="width:24px;height:18px;object-fit:cover;" class="me-2">Bahrain</a></li>
+          </ul>
+        </li>
+        <!-- Cart -->
+        <li class="nav-item me-3">
+          <a class="nav-link d-flex align-items-center" href="#">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" class="me-1">
+              <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+            </svg>
+            <span class="badge bg-warning rounded-pill" style="font-size: 10px; position: absolute; top: 8px; margin-left: 12px;"></span>
+            Cart
+          </a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link d-flex align-items-center" href="#" id="accountDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="padding-right: 0.5rem;">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" class="me-1">
+              <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/>
+            </svg>
+            Account
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="accountDropdown" style="left: -30px; min-width: 150px;">
+            <li><a class="dropdown-item" href="#">My Account</a></li>
+            <li><a class="dropdown-item" href="#">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile offcanvas menu (cloned from main-nav-bar) -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="mobileMenuLabel">Menu</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div id="mobileMenuContent">
+      <!-- nav will be cloned here by JS -->
+    </div>
+  </div>
+</div>
+
+<script>
+  // Mobile search button: prompt for query and navigate to products page (simple UX for demo)
+  (function(){
+    document.addEventListener('click', function(e){
+      var btn = e.target.closest('.mobile-search-btn');
+      if(!btn) return;
+      e.preventDefault();
+      var q = prompt('Search products');
+      if(q && q.trim()) {
+        window.location.href = 'products.html?q=' + encodeURIComponent(q.trim());
+      }
+    });
+  })();
+</script>
+
+<script>
+  // Enhanced mobile menu with categories, subcategories, and navigation
+  (function(){
+    // Menu data structure with categories and subcategories
+    var menuData = [
+      { text: 'Home', href: 'Home.html', subcategories: null },
+      { 
+        text: 'Audio and Sounds', 
+        href: 'products.html?category=audio-and-sound',
+        subcategories: [
+          { text: 'Earphones', href: 'products.html?category=Earphones' },
+          { text: 'Headphones', href: 'products.html?category=Headphones' },
+          { text: 'Speakers', href: 'products.html?category=Speakers' }
+        ]
+      },
+      { 
+        text: 'Electronic', 
+        href: 'products.html?category=electronic',
+        subcategories: [
+          { text: 'Car Accessories', href: 'products.html?category=car-accessories' },
+          { text: 'Computer Accessories', href: 'products.html?category=computer-accessories' },
+          { text: 'Mobile Accessories', href: 'products.html?category=mobile-accessories' }
+        ]
+      },
+      { 
+        text: 'Home and Living', 
+        href: 'products.html?category=home-and-living',
+        subcategories: [
+          { text: 'Blankets', href: 'products.html?category=Blankets' },
+          { text: 'Household', href: 'products.html?category=Household' }
+        ]
+      },
+      { text: 'Electronics and Tools', href: 'products.html?category=Electronic-and-Tools', subcategories: null },
+      { 
+        text: 'Beauty and Health', 
+        href: 'products.html?category=beauty-and-health',
+        subcategories: [
+          { text: 'Mens Accessories', href: 'products.html?category=Mens-accessories' },
+          { text: 'Womens Accessories', href: 'products.html?category=Womens-accessories' }
+        ]
+      },
+      { text: 'Watches and Sunglasses', href: 'products.html?category=Watches-and-Sunglasses', subcategories: null },
+      { text: 'Fresh arrivals', href: 'products.html?category=fresh-arrival', subcategories: null },
+      { text: 'Super Deals', href: 'products.html?category=super-deals', subcategories: null }
+    ];
+
+    function buildMainMenu() {
+      var target = document.getElementById('mobileMenuContent');
+      if (!target) return;
+
+      // Smooth transition: fade out existing content
+      var existingContainer = target.querySelector('.mobile-menu-container');
+      if (existingContainer) {
+        existingContainer.classList.add('menu-slide-out');
+        setTimeout(function() {
+          createMainMenu(target);
+        }, 200);
+      } else {
+        createMainMenu(target);
+      }
+    }
+
+    function createMainMenu(target) {
+      var container = document.createElement('div');
+      container.className = 'mobile-menu-container menu-slide-in';
+      container.id = 'mainMenuView';
+
+      var ul = document.createElement('ul');
+      ul.className = 'nav flex-column mb-0 mobile-menu-list';
+
+      menuData.forEach(function(item){
+        var li = document.createElement('li');
+        li.className = 'nav-item mobile-menu-item';
+        
+        var wrapper = document.createElement('div');
+        wrapper.className = 'd-flex justify-content-between align-items-center w-100';
+
+        var a = document.createElement('a');
+        a.className = 'nav-link mobile-menu-link';
+        a.textContent = item.text;
+        
+        if (item.subcategories && item.subcategories.length > 0) {
+          // Category with subcategories - make it clickable to show subcategories
+          a.href = '#';
+          a.addEventListener('click', function(e){
+            e.preventDefault();
+            showSubcategories(item);
+          });
+          
+          // Add arrow icon
+          var arrow = document.createElement('i');
+          arrow.className = 'fas fa-chevron-right ms-auto mobile-menu-arrow';
+          wrapper.appendChild(a);
+          wrapper.appendChild(arrow);
+        } else {
+          // Direct link - navigate and close menu
+          a.href = item.href;
+          a.addEventListener('click', function(e){
+            closeMenu();
+          });
+          wrapper.appendChild(a);
+        }
+
+        li.appendChild(wrapper);
+        ul.appendChild(li);
+      });
+
+      container.appendChild(ul);
+      target.innerHTML = '';
+      target.appendChild(container);
+    }
+
+    function showSubcategories(category) {
+      var target = document.getElementById('mobileMenuContent');
+      if (!target) return;
+
+      // Smooth transition: fade out existing content
+      var existingContainer = target.querySelector('.mobile-menu-container');
+      if (existingContainer) {
+        existingContainer.classList.add('menu-slide-out');
+        setTimeout(function() {
+          createSubcategoriesView(target, category);
+        }, 200);
+      } else {
+        createSubcategoriesView(target, category);
+      }
+    }
+
+    function createSubcategoriesView(target, category) {
+      // Update offcanvas title with smooth transition
+      var titleEl = document.getElementById('mobileMenuLabel');
+      if (titleEl) {
+        titleEl.classList.add('title-changing');
+        setTimeout(function() {
+          titleEl.textContent = category.text;
+          titleEl.classList.remove('title-changing');
+        }, 100);
+      }
+
+      var container = document.createElement('div');
+      container.className = 'mobile-menu-container menu-slide-in';
+      container.id = 'subMenuView';
+      container.setAttribute('data-category', category.text);
+
+      // Back button
+      var backBtn = document.createElement('button');
+      backBtn.className = 'btn btn-link mobile-menu-back p-0 mb-3';
+      backBtn.innerHTML = '<i class="fas fa-arrow-left me-2"></i>Back to Categories';
+      backBtn.addEventListener('click', function(){
+        // Reset title with smooth transition
+        var titleEl = document.getElementById('mobileMenuLabel');
+        if (titleEl) {
+          titleEl.classList.add('title-changing');
+          setTimeout(function() {
+            titleEl.textContent = 'Menu';
+            titleEl.classList.remove('title-changing');
+          }, 100);
+        }
+        buildMainMenu();
+      });
+      container.appendChild(backBtn);
+
+      // Category title
+      var title = document.createElement('h6');
+      title.className = 'mobile-menu-category-title mb-3';
+      title.textContent = category.text;
+      container.appendChild(title);
+
+      // Subcategories list
+      var ul = document.createElement('ul');
+      ul.className = 'nav flex-column mb-0 mobile-menu-list';
+
+      category.subcategories.forEach(function(subItem){
+        var li = document.createElement('li');
+        li.className = 'nav-item mobile-menu-item';
+        
+        var a = document.createElement('a');
+        a.className = 'nav-link mobile-menu-link';
+        a.href = subItem.href;
+        a.textContent = subItem.text;
+        a.addEventListener('click', function(){
+          closeMenu();
+        });
+
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+
+      container.appendChild(ul);
+      target.innerHTML = '';
+      target.appendChild(container);
+    }
+
+    function closeMenu() {
+      try {
+        var offEl = document.getElementById('mobileMenu');
+        if (offEl) {
+          var oc = bootstrap.Offcanvas.getInstance(offEl);
+          if (oc) oc.hide();
+        }
+      } catch(err) { /* ignore */ }
+    }
+
+    function initMobileMenu() {
+      buildMainMenu();
+    }
+
+    // Reset menu to main view when offcanvas is hidden
+    document.addEventListener('DOMContentLoaded', function(){
+      // Check if we need to open menu for a specific category FIRST
+      var shouldOpenSubcategories = false;
+      var targetCategory = null;
+      
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var openMenuParam = params.get('openMenu');
+        
+        if (openMenuParam) {
+          // Find the category in menuData
+          targetCategory = menuData.find(function(item) {
+            return item.text === openMenuParam;
+          });
+          
+          if (targetCategory && targetCategory.subcategories && targetCategory.subcategories.length > 0) {
+            shouldOpenSubcategories = true;
+          }
+        }
+      } catch (e) {
+        console.warn('Error checking openMenu parameter:', e);
+      }
+      
+      // Only build main menu if we're NOT going to show subcategories directly
+      if (!shouldOpenSubcategories) {
+        initMobileMenu();
+      }
+      
+      // If we need to open subcategories, do it directly without showing main menu
+      if (shouldOpenSubcategories && targetCategory) {
+        setTimeout(function() {
+          var offcanvasEl = document.getElementById('mobileMenu');
+          var menuContent = document.getElementById('mobileMenuContent');
+          if (offcanvasEl && menuContent) {
+            // Update title immediately before opening
+            var titleEl = document.getElementById('mobileMenuLabel');
+            if (titleEl) {
+              titleEl.textContent = targetCategory.text;
+            }
+            
+            var oc = bootstrap.Offcanvas.getInstance(offcanvasEl) || new bootstrap.Offcanvas(offcanvasEl);
+            oc.show();
+            // Show subcategories directly after menu opens (no main menu flash)
+            setTimeout(function() {
+              createSubcategoriesView(menuContent, targetCategory);
+            }, 350);
+          }
+        }, 100);
+      }
+      
+      var offcanvasEl = document.getElementById('mobileMenu');
+      if (offcanvasEl) {
+        // Close all dropdowns when offcanvas opens
+        offcanvasEl.addEventListener('show.bs.offcanvas', function(){
+          // Close all open dropdowns in mobile-top
+          var openDropdowns = document.querySelectorAll('.mobile-top .dropdown-menu.show');
+          openDropdowns.forEach(function(dropdown){
+            dropdown.classList.remove('show');
+            var toggle = dropdown.previousElementSibling || dropdown.parentElement.querySelector('[data-bs-toggle="dropdown"]');
+            if (toggle) {
+              toggle.setAttribute('aria-expanded', 'false');
+            }
+          });
+          // Add class to body to hide dropdowns
+          document.body.classList.add('offcanvas-open');
+        });
+        
+        offcanvasEl.addEventListener('hidden.bs.offcanvas', function(){
+          // Remove class from body
+          document.body.classList.remove('offcanvas-open');
+          // Reset to main menu when offcanvas closes
+          var titleEl = document.getElementById('mobileMenuLabel');
+          if (titleEl) {
+            titleEl.textContent = 'Menu';
+          }
+          setTimeout(function(){
+            buildMainMenu();
+          }, 100);
+        });
+      }
+    });
+  })();
+</script>
+
+<!-- Main Navigation Bar (moved below navbar) -->
+<nav class="main-nav-bar border-top border-bottom py-1 bg-white">
+  <div class="d-flex align-items-center w-100" style="width: 100vw;">
+  <div class="container p-0 m-0" style="max-width: 1100px;">
+  <ul class="nav mb-0 flex-nowrap flex-grow-1 justify-content-start">
+    <li class="nav-item"><a class="nav-link nav-home active ps-1 pe-2" href="Home.html">Home</a></li>
+    <li class="nav-item dropdown text-center">
+      <a class="nav-link dropdown-toggle" href="#" id="productsDropdownAudio" role="button" data-bs-toggle="dropdown" aria-expanded="false">Audio and Sounds</a>
+      <ul class="dropdown-menu" aria-labelledby="productsDropdownAudio">
+        <li><a class="dropdown-item" href="products.html?category=Earphones">Earphones</a></li>
+        <li><a class="dropdown-item" href="products.html?category=Headphones">Headphones</a></li>
+        <li><a class="dropdown-item" href="products.html?category=Speakers">Speakers</a></li>
+      </ul>
+    </li>
+    
+  <li class="nav-item dropdown text-center">
+      <a class="nav-link dropdown-toggle" href="#" id="productsDropdownElectronic" role="button" data-bs-toggle="dropdown" aria-expanded="false">Electronic</a>
+         <ul class="dropdown-menu" aria-labelledby="productsDropdownElectronic">
+        <li><a class="dropdown-item" href="products.html?category=car-accessories">car accessories</a></li>
+        <li><a class="dropdown-item" href="products.html?category=computer-accessories">computer accessories</a></li>
+        <li><a class="dropdown-item" href="products.html?category=mobile-accessories">mobile accessories</a></li>
+      </ul>
+      </li>
+   <li class="nav-item dropdown text-center">
+      <a class="nav-link dropdown-toggle" href="#" id="productsDropdownHome" role="button" data-bs-toggle="dropdown" aria-expanded="false">Home and Living</a>
+         <ul class="dropdown-menu" aria-labelledby="productsDropdownHome">
+        <li><a class="dropdown-item" href="products.html?category=Blankets">Blankets</a></li>
+        <li><a class="dropdown-item" href="products.html?category=Household">Household</a></li>
+      </ul>
+      </li>
+  <li class="nav-item"><a class="nav-link" href="products.html?category=Electronic-and-Tools">Electronics and Tools</a></li>
+  <li class="nav-item dropdown text-center">
+      <a class="nav-link dropdown-toggle" href="#" id="beautyDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Beauty and Health</a>
+      <ul class="dropdown-menu" aria-labelledby="beautyDropdown">
+        <li><a class="dropdown-item" href="products.html?category=Mens-accessories">Mens accessories</a></li>
+        <li><a class="dropdown-item" href="products.html?category=Womens-accessories">Womens accessories</a></li>
+      </ul>
+  </li>
+  <li class="nav-item"><a class="nav-link" href="products.html?category=Watches-and-Sunglasses">Watches and Sunglasses</a></li>
+  <li class="nav-item"><a class="nav-link" href="products.html?category=Fresh-arrivals">Fresh arrivals</a></li>
+  <li class="nav-item"><a class="nav-link" href="products.html?category=Super-Deals">Super Deals</a></li>
+
+ 
+    </ul>
+  </div>
+  
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Banner -->
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <a href="products.html">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1600&h=500&fit=crop&crop=center" class="d-block w-100" alt="Laptop and gadgets">
+      </a>
+      <div class="carousel-caption text-dark">
+        <h2>Latest Electronics</h2>
+        <p>Discover top gadgets and devices</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <a href="products.html">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&h=500&fit=crop&crop=center" class="d-block w-100" alt="Smartphones and accessories">
+      </a>
+      <div class="carousel-caption text-dark">
+        <h2>Smartphones & Accessories</h2>
+        <p>Upgrade your mobile experience</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <a href="products.html">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1600&h=500&fit=crop&crop=center" class="d-block w-100" alt="Headphones and audio gadgets">
+      </a>
+      <div class="carousel-caption text-dark">
+        <h2>Audio & Wearables</h2>
+        <p>Best in sound and smart tech</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Main Content with Light Grey Background -->
+<div class="main-light-bg py-4">
+  <!-- Features -->
+  <div class="container text-center my-4">
+    <div class="row g-3">
+      <div class="col">
+        <div class="feature-box">
+          <svg width="24" height="24" fill="#ff8c00" viewBox="0 0 16 16" class="me-2">
+            <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5z"/>
+          </svg>
+          Best prices & offers
+        </div>
+      </div>
+      <div class="col">
+        <div class="feature-box">
+          <svg width="24" height="24" fill="#ff8c00" viewBox="0 0 16 16" class="me-2">
+            <path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5v-7zm1.294 7.456A1.999 1.999 0 0 1 4.732 11h5.536a2.01 2.01 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456zM12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12v4zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>
+          </svg>
+          Free delivery
+        </div>
+      </div>
+      <div class="col">
+        <div class="feature-box">
+          <svg width="24" height="24" fill="#ff8c00" viewBox="0 0 16 16" class="me-2">
+            <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zM8 1.918a6.083 6.083 0 1 1 0 12.164A6.083 6.083 0 0 1 8 1.918z"/>
+            <path d="M8 13A5 5 0 1 1 8 3a5 5 0 0 1 0 10zm0-1A4 4 0 1 0 8 4a4 4 0 0 0 0 8z"/>
+          </svg>
+          Great daily deal
+        </div>
+      </div>
+      <div class="col">
+        <div class="feature-box">
+          <svg width="24" height="24" fill="#ff8c00" viewBox="0 0 16 16" class="me-2">
+            <path d="M2 0a2 2 0 0 0-2 2v12.793a.5.5 0 0 0 .854.353l2.853-2.853A1 1 0 0 1 4.414 12H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"/>
+            <path d="M3 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 6a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 6zm0 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5z"/>
+          </svg>
+          Wide assortment
+        </div>
+      </div>
+      <div class="col">
+        <div class="feature-box">
+          <svg width="24" height="24" fill="#ff8c00" viewBox="0 0 16 16" class="me-2">
+            <path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L8.354 1.146zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4H2.5z"/>
+          </svg>
+          Easy returns
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Categories Carousel -->
+  <div class="container my-5">
+    <h3 class="text-center mb-4">Transform Your Lifestyle with our Products</h3>
+    <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+      <!-- Carousel Indicators -->
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <div class="category-item text-center">
+                <a class="category-link d-block text-decoration-none text-dark" href="products.html?category=watches">
+                  <img src="images/watches.jpg" onerror="this.onerror=null;this.src='images/watches.svg'" class="img-fluid rounded category-img" alt="Watches">
+                  <h6 class="mt-2 category-name">Watches</h6>
+                </a>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="category-item text-center">
+                <a class="category-link d-block text-decoration-none text-dark" href="products.html?category=audio-speakers">
+                  <img src="images/audio-speakers.jpg" onerror="this.onerror=null;this.src='images/audio-speakers.svg'" class="img-fluid rounded category-img" alt="Audio Speakers">
+                  <h6 class="mt-2 category-name">Audio Speakers</h6>
+                </a>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="category-item text-center">
+                <a class="category-link d-block text-decoration-none text-dark" href="products.html?category=electronics">
+                  <img src="images/electronics.jpg" onerror="this.onerror=null;this.src='images/electronics.svg'" class="img-fluid rounded category-img" alt="Electronics">
+                  <h6 class="mt-2 category-name">Electronics</h6>
+                </a>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="category-item text-center">
+                <a class="category-link d-block text-decoration-none text-dark" href="products.html?category=tools">
+                  <img src="images/tools.jpg" onerror="this.onerror=null;this.src='images/tools.svg'" class="img-fluid rounded category-img" alt="Tools">
+                  <h6 class="mt-2 category-name">Tools</h6>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <div class="category-item text-center">
+                <a class="category-link d-block text-decoration-none text-dark" href="products.html?category=fashion">
+                  <img src="images/fashion.jpg" onerror="this.onerror=null;this.src='images/fashion.svg'" class="img-fluid rounded category-img" alt="Fashion">
+                  <h6 class="mt-2 category-name">Fashion</h6>
+                </a>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="category-item text-center">
+                <a class="category-link d-block text-decoration-none text-dark" href="products.html?category=home-and-garden">
+                  <img src="images/home-garden.jpg" onerror="this.onerror=null;this.src='images/home-garden.svg'" class="img-fluid rounded category-img" alt="Home & Garden">
+                  <h6 class="mt-2 category-name">Home & Garden</h6>
+                </a>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="category-item text-center">
+                <a class="category-link d-block text-decoration-none text-dark" href="products.html?category=sports-and-fitness">
+                  <img src="images/sports-fitness.jpg" onerror="this.onerror=null;this.src='images/sports-fitness.svg'" class="img-fluid rounded category-img" alt="Sports & Fitness">
+                  <h6 class="mt-2 category-name">Sports & Fitness</h6>
+                </a>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="category-item text-center">
+                <a class="category-link d-block text-decoration-none text-dark" href="products.html?category=books-and-education">
+                  <img src="images/books-education.jpg" onerror="this.onerror=null;this.src='images/books-education.svg'" class="img-fluid rounded category-img" alt="Books & Education">
+                  <h6 class="mt-2 category-name">Books & Education</h6>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Promotional Banners -->
+  <div class="container my-5">
+    <div class="row g-4">
+            <div class="col-md-3">
+        <div class="promo-banner promo-banner-blue">
+          <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=300&h=300&fit=crop&crop=center" alt="Diamond Ring" class="promo-bg-image">
+          <div class="promo-overlay">
+            <h5 class="promo-title">Capturing Forever<br>in Every Facet</h5>
+            <a class="btn promo-btn" href="products.html?category=jewelry">Shop Now <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="promo-banner promo-banner-orange">
+          <img src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=300&h=300&fit=crop&crop=center" alt="Smart Watch" class="promo-bg-image">
+          <div class="promo-overlay">
+            <h5 class="promo-title">Wrap Your Wrist in Glamour:<br>Discover Our Bracelet<br>Collection</h5>
+            <a class="btn promo-btn" href="products.html?category=watches">Shop Now <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="promo-banner promo-banner-blue">
+          <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&h=300&fit=crop&crop=center" alt="Bangles" class="promo-bg-image">
+          <div class="promo-overlay">
+            <h5 class="promo-title">Stack, Shine, and Elevate<br>Your Style with Our Bangles</h5>
+            <a class="btn promo-btn" href="products.html?category=bangles">Shop Now <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="promo-banner promo-banner-orange">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=300&h=300&fit=crop&crop=center" alt="Fashion Collection" class="promo-bg-image">
+          <div class="promo-overlay">
+            <h5 class="promo-title">Elevate Your Style:<br>Discover Timeless Fashion</h5>
+            <a class="btn promo-btn" href="products.html?category=fashion">Shop Now <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Best Deals -->
+  <div class="container my-5">
+    <h3 class="text-center mb-4">Best Deal Sells</h3>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card">
+          <a href="products.html?category=organic-quinoa" class="text-decoration-none text-dark d-block">
+            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=400&fit=crop&crop=center" class="card-img-top" alt="Organic Quinoa Seeds">
+            <div class="card-body">
+              <h6 class="card-title">Seeds of Change Organic Quinoa</h6>
+              <p>$23.80</p>
+            </div>
+          </a>
+          <div class="card-body pt-0">
+            <button class="btn btn-warning w-100">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card">
+          <a href="products.html?category=fresh-chicken" class="text-decoration-none text-dark d-block">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=400&fit=crop&crop=center" class="card-img-top" alt="Fresh Chicken Breast">
+            <div class="card-body">
+              <h6 class="card-title">All Natural Italian Chicken</h6>
+              <p>$43.00</p>
+            </div>
+          </a>
+          <div class="card-body pt-0">
+            <button class="btn btn-warning w-100">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card">
+          <a href="products.html?category=snacks" class="text-decoration-none text-dark d-block">
+            <img src="https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?w=400&h=400&fit=crop&crop=center" class="card-img-top" alt="Sweet Kettle Corn">
+            <div class="card-body">
+              <h6 class="card-title">Boomchickapop Sweet</h6>
+              <p>$23.85</p>
+            </div>
+          </a>
+          <div class="card-body pt-0">
+            <button class="btn btn-warning w-100">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card">
+          <a href="products.html?category=chicken-nuggets" class="text-decoration-none text-dark d-block">
+            <img src="https://images.unsplash.com/photo-1562059390-a761a084768e?w=400&h=400&fit=crop&crop=center" class="card-img-top" alt="Crispy Chicken Nuggets">
+            <div class="card-body">
+              <h6 class="card-title">Foster Farms Crispy</h6>
+              <p>$23.85</p>
+            </div>
+          </a>
+          <div class="card-body pt-0">
+            <button class="btn btn-warning w-100">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Newsletter -->
+<div class="container my-3 bg-light p-3 rounded newsletter-yellow-bg" style="max-width: 800px;">
+  <h2 class="mb-2" style="font-weight:600; letter-spacing:1px; font-size:2rem; text-align:left; margin-top: 2rem; line-height: 1.3;">JOIN OUR NEWSLETTER NOW</h2>
+  <div class="row align-items-center">
+    <div class="col-md-8 text-center text-md-start mb-4 mb-md-0">
+  <p style="margin-bottom: 0.7rem; line-height: 1.3;">Start Your Shopping with Xpressouq</p>
+      <div class="input-group w-75 mx-auto mx-md-0" style="margin-bottom: 0.5rem;">
+        <input type="email" class="form-control" placeholder="Your email address" style="height: 44px;">
+        <button class="btn btn-warning" style="height: 44px;">Subscribe</button>
+      </div>
+    </div>
+    <div class="col-md-4 text-center">
+  <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80&h=240" alt="Newsletter Banner - Electronic Gadgets" class="img-fluid rounded shadow" style="max-width: 100%; max-height: 240px; width: 100%; object-fit: cover; background: #fff;">
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<!-- Footer -->
+<!-- (Removed duplicate DOCTYPE/HTML/HEAD/BODY wrappers that broke page structure) -->
+<!-- <script src="https://cdn.tailwindcss.com"></script> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* Additional spacing for footer sections */
+  .footer-section {
+    margin-bottom: 1.25rem; /* 20px */
+  }
+
+  /* Increase spacing between the four columns on larger screens */
+  @media (min-width: 1024px) {
+    .footer-top-grid {
+      gap: 2.5rem; /* 40px */
+    }
+  }
+
+  /* Slightly larger spacing for list items */
+  .footer-top-grid ul li {
+    margin-bottom: 0.6rem; /* 9.6px */
+  }
+</style>
+  <footer class="bg-white border-t border-gray-200 text-gray-800">
+  <!-- Top -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 max-w-6xl mx-3 py-10 footer-top-grid">
+      
+      <!-- Logo & Contact -->
+  <div class="footer-section">
+  <img src="C:\Users\mohith\Desktop\logo.jpg" alt="Logo" class="w-48 mb-4">
+        <p class="text-sm mb-2"><i class="fa fa-map-marker-alt text-green-600 mr-2"></i>5171 W Campbell Ave undefined Kent, Utah 53127 United States</p>
+        <p class="text-sm mb-2"><i class="fa fa-phone-alt text-green-600 mr-2"></i>Call Us: (+91) - 540-025-124553</p>
+        <p class="text-sm mb-2"><i class="fa fa-envelope text-green-600 mr-2"></i>Email: sale@Nest.com</p>
+        <p class="text-sm"><i class="fa fa-clock text-green-600 mr-2"></i>Hours: 10:00 - 18:00, Mon - Sat</p>
+      </div>
+
+      <!-- Company -->
+  <div class="footer-section">
+        <h4 class="text-lg font-semibold mb-4">Company</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="aboutus.html" class="hover:text-orange-500">About Us</a></li>
+          <li><a href="#" class="hover:text-orange-500">Delivery Information</a></li>
+          <li><a href="privacy.html" class="hover:text-orange-500">Privacy Policy</a></li>
+          <li><a href="terms.html" class="hover:text-orange-500">Terms & Conditions</a></li>
+          <li><a href="contact.html" class="hover:text-orange-500">Contact Us</a></li>
+          <li><a href="#" class="hover:text-orange-500">Support Center</a></li>
+          <li><a href="#" class="hover:text-orange-500">Careers</a></li>
+        </ul>
+      </div>
+
+      <!-- Account -->
+  <div class="footer-section">
+        <h4 class="text-lg font-semibold mb-4">Account</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="signin.html" class="hover:text-orange-500">Sign In</a></li>
+          <li><a href="#" class="hover:text-orange-500">View Cart</a></li>
+          <li><a href="#" class="hover:text-orange-500">My Wishlist</a></li>
+          <li><a href="#" class="hover:text-orange-500">Track My Order</a></li>
+          <li><a href="#" class="hover:text-orange-500">Help Ticket</a></li>
+          <li><a href="#" class="hover:text-orange-500">Shipping Details</a></li>
+          <li><a href="#" class="hover:text-orange-500">Compare products</a></li>
+        </ul>
+      </div>
+
+      <!-- Corporate -->
+  <div class="footer-section">
+        <h4 class="text-lg font-semibold mb-4">Corporate</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-orange-500">Become a Vendor</a></li>
+          <li><a href="#" class="hover:text-orange-500">Affiliate Program</a></li>
+          <li><a href="#" class="hover:text-orange-500">Farm Business</a></li>
+          <li><a href="#" class="hover:text-orange-500">Farm Careers</a></li>
+          <li><a href="#" class="hover:text-orange-500">Our Suppliers</a></li>
+          <li><a href="#" class="hover:text-orange-500">Accessibility</a></li>
+          <li><a href="#" class="hover:text-orange-500">Promotions</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="border-t border-gray-200 py-6 mx-3">
+      <div class="flex flex-col md:flex-row items-center justify-between  mx-auto gap-6">
+        
+        <!-- Copyright -->
+        <div class="text-sm text-gray-600 text-center md:text-left ">
+          © 2025, <span class="text-orange-500 font-semibold"></span> | All rights reserved | 
+          The Website is made with 💚 by <span class="text-orange-500 font-semibold">D&D Cloud</span>
+        </div>
+
+        <!-- Payment -->
+        <div class="text-center">
+          <div class="text-sm text-gray-600 mb-2">Secured Payment Gateways</div>
+          <div class="flex justify-center items-center space-x-3">
+       <div class="flex flex-row items-center gap-2">
+  <img src="https://img.icons8.com/color/40/visa.png" class="card-logo" alt="Visa">
+  <img src="https://img.icons8.com/color/40/mastercard.png" class="card-logo" alt="MasterCard">
+  <img src="https://img.icons8.com/color/40/maestro.png" class="card-logo" alt="Maestro">
+  <img src="https://img.icons8.com/color/40/amex.png" class="card-logo" alt="Amex">
+  <img src="https://img.icons8.com/color/40/discover.png" class="card-logo" alt="Discover">
+</div>
+
+
+
+
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div class="flex items-center space-x-2">
+          <span class="text-sm text-gray-600">Follow Us</span>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="bg-orange-500 text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-800"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="bg-orange-500 text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-800"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="bg-orange-500 text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-800"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" class="bg-orange-500 text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-800"><i class="fab fa-pinterest"></i></a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="bg-orange-500 text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-800"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> -->
+
+  
+  <script>
+  // Open/close main navigation dropdowns on hover for desktop and tablet
+  (function(){
+    function activateNavHover() {
+      // Enable hover for tablet (768px+) and desktop (992px+)
+      var mq = window.matchMedia('(min-width: 768px)');
+      var items = document.querySelectorAll('.main-nav-bar .nav-item.dropdown');
+      items.forEach(function(item){
+        // avoid adding duplicate handlers
+        if (item.__hoverBound) return;
+        item.__hoverBound = true;
+        
+        var hoverTimeout;
+        var leaveTimeout;
+        
+        item.addEventListener('mouseenter', function(){
+          if (!mq.matches) return;
+          
+          // Clear any pending hide
+          clearTimeout(leaveTimeout);
+          
+          // Small delay to prevent flickering
+          hoverTimeout = setTimeout(function() {
+            item.classList.add('show');
+            var menu = item.querySelector('.dropdown-menu');
+            if (menu) {
+              menu.classList.add('show');
+              menu.style.display = 'block';
+            }
+            var toggle = item.querySelector('.dropdown-toggle');
+            if (toggle) toggle.setAttribute('aria-expanded','true');
+          }, 50);
+        });
+        
+        item.addEventListener('mouseleave', function(){
+          if (!mq.matches) return;
+          
+          // Clear any pending show
+          clearTimeout(hoverTimeout);
+          
+          // Small delay before hiding to allow moving to dropdown
+          leaveTimeout = setTimeout(function() {
+            item.classList.remove('show');
+            var menu = item.querySelector('.dropdown-menu');
+            if (menu) {
+              menu.classList.remove('show');
+              menu.style.display = '';
+            }
+            var toggle = item.querySelector('.dropdown-toggle');
+            if (toggle) toggle.setAttribute('aria-expanded','false');
+          }, 100);
+        });
+        
+        // Keep dropdown open when hovering over it
+        var menu = item.querySelector('.dropdown-menu');
+        if (menu) {
+          menu.addEventListener('mouseenter', function() {
+            clearTimeout(leaveTimeout);
+          });
+          menu.addEventListener('mouseleave', function() {
+            leaveTimeout = setTimeout(function() {
+              item.classList.remove('show');
+              menu.classList.remove('show');
+              menu.style.display = '';
+              var toggle = item.querySelector('.dropdown-toggle');
+              if (toggle) toggle.setAttribute('aria-expanded','false');
+            }, 100);
+          });
+        }
+      });
+    }
+    document.addEventListener('DOMContentLoaded', activateNavHover);
+    // Re-apply on resize (handlers check media query)
+    window.addEventListener('resize', function(){ 
+      // Re-initialize on resize to handle orientation changes
+      var items = document.querySelectorAll('.main-nav-bar .nav-item.dropdown');
+      items.forEach(function(item){
+        item.__hoverBound = false;
+      });
+      activateNavHover();
+    });
+  })();
+  </script>
+  <script>
+    // Wire the Home search input/button to navigate to products.html?q=...
+    (function() {
+      var input = document.getElementById('homeSearchInput');
+      var btn = document.getElementById('homeSearchBtn');
+      function goSearch() {
+        if (!input) return;
+        var q = input.value && input.value.trim();
+        var url = 'products.html';
+        if (q) url += '?q=' + encodeURIComponent(q);
+        window.location.href = url;
+      }
+      if (btn) btn.addEventListener('click', function(e) { e.preventDefault(); goSearch(); });
+      if (input) {
+        input.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') { e.preventDefault(); goSearch(); }
+        });
+      }
+    })();
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+<!-- ✅ Bootstrap JS Bundle (includes Popper) -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> -->
+
+<!-- ✅ Fix dropdown layering -->
+<style>
+  /* Offcanvas menu should be above everything */
+  .offcanvas {
+    z-index: 1055 !important;
+  }
+  
+  .offcanvas-backdrop {
+    z-index: 1054 !important;
+  }
+  
+  /* Mobile top bar should be below offcanvas but above regular content */
+  .mobile-top {
+    position: relative;
+    z-index: 1030;
+  }
+  
+  /* Dropdowns from mobile-top should be below offcanvas */
+  .mobile-top .dropdown-menu {
+    z-index: 1040 !important;
+  }
+  
+  /* When offcanvas is open, ensure mobile-top dropdowns don't interfere */
+  body.offcanvas-open .mobile-top .dropdown-menu {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  
+  /* Ensure navbar doesn't overlap offcanvas */
+  .navbar.sticky-top {
+    z-index: 1020 !important;
+  }
+  
+  /* Regular dropdowns (not in mobile-top) */
+  .dropdown-menu:not(.mobile-top .dropdown-menu) {
+    z-index: 1055 !important;
+  }
+  
+  /* Ensure mobile-top stays in place but below offcanvas */
+  @media (max-width: 991px) {
+    .mobile-top {
+      z-index: 1030 !important;
+    }
+    
+    .navbar.sticky-top {
+      z-index: 1020 !important;
+    }
+  }
+</style>
